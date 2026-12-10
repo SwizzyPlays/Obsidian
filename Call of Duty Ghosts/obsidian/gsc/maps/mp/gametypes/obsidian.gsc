@@ -175,7 +175,6 @@ cp_buildMenus()
     self.cp_mode = [];
     self.cp_mode["insta"] = 0;
     self.cp_mode["nacdelay"] = 0;
-    self.cp_mode["camo"]  = 0;
     self.cp_mode["velbind"] = 0;
 
     // options you turned on stay on through the rounds of round-based modes (S&D ...): saved in self.pers
@@ -244,9 +243,6 @@ cp_buildMenus()
     self cp_addOpt ("camos", "Next Camo",     ::cp_camoStep, 1,  undefined);
     self cp_addOpt ("camos", "Previous Camo", ::cp_camoStep, -1, undefined);
     self cp_addOpt ("camos", "No Camo",       ::cp_setCamo,  0,  undefined);
-    // "Custom" = hidden sniper trickshot aimbot. Finish name = range:
-    //   Off = off, Matte = 2nd shot (within 5 seconds) hits, Gloss = wide, Chrome = anywhere on the map
-    self cp_addMode("camos", "Custom", "camo", "Off;Matte;Gloss;Chrome", ::cp_customCamo);
 
     // ---- trickshot ----
     self cp_addMenu("trick", "Trickshot Menu", "main");
@@ -385,8 +381,7 @@ cp_buildMenus()
     self cp_addOpt ("controls", "Back / Close - [{+melee}]", ::cp_dummy, undefined, undefined);
     self cp_addOpt ("controls", "Canswap - Crouch + [{+actionslot 2}]", ::cp_dummy, undefined, undefined);
     self cp_addOpt ("controls", "Refill - Crouch + [{+melee}]", ::cp_dummy, undefined, undefined);
-    // (selecting this line quietly turns the "online lobby" on / off - see cp_azza)
-    self cp_addOpt ("controls", "Nac - [{+actionslot 3}]  Velocity - pick in Velocity Menu", ::cp_azza, undefined, undefined);
+    self cp_addOpt ("controls", "Nac - [{+actionslot 3}]  Velocity - pick in Velocity Menu", ::cp_dummy, undefined, undefined);
 }
 
 cp_addMenu(id, title, parent)
@@ -442,19 +437,6 @@ cp_on(key)
 }
 
 cp_dummy(arg) {}   // bind options only flip their toggle; cp_bindLoop reads it
-
-// Secret option (a line of the Controls menu): "azza" lobby - the private match counts as an online public match
-// (the game's own online / ranked switches). Select the line again to turn it back off. Nothing is printed.
-// It's fully in effect from the next match (the game reads these switches when a match starts) and stays on until
-// it's turned off or the console restarts.
-cp_azza()
-{
-    on = (getDvarInt("xblive_privatematch") != 0);   // currently a private match -> turn the online lobby on
-    setDvar("xblive_privatematch", !on);
-    setDvar("onlinegame", on);
-    level.onlineGame  = on;
-    level.rankedMatch = on;
-}
 
 // =====================================================================
 //  INPUT LOOP (button notifies from cp_setupButtons)
@@ -1165,68 +1147,9 @@ cp_camoStep(d)
     self cp_setCamo(n);
 }
 
-// ---- "Custom" (Camos menu) = hidden trickshot aimbot (snipers only) ----
 cp_isSniper(w)
 {
     return (weaponClass(w) == "sniper");
-}
-
-cp_camoRange()
-{
-    switch (self.cp_mode["camo"])
-    {
-        case 1: return 9999999;   // Matte  - 2nd shot within 5 seconds, anywhere
-        case 2: return 1500;      // Gloss  - wide
-        case 3: return 9999999;   // Chrome - anywhere
-    }
-    return 0;
-}
-
-cp_customCamo()
-{
-    self notify("cp_camo_off");
-    self.cp_camoFirst = undefined;   // Matte counts shots from scratch
-    if (self.cp_mode["camo"] == 0) return;
-    self endon("cp_camo_off");
-    self endon("disconnect");
-    for (;;)
-    {
-        self waittill("weapon_fired");
-        w = self getCurrentWeapon();
-        if (!cp_isSniper(w)) continue;
-
-        // Matte: the first shot is yours; a second shot within 5 seconds is the aimbot shot (then it starts over)
-        if (self.cp_mode["camo"] == 1)
-        {
-            if (!isDefined(self.cp_camoFirst) || getTime() - self.cp_camoFirst > 5000)
-            {
-                self.cp_camoFirst = getTime();
-                continue;
-            }
-            self.cp_camoFirst = undefined;
-        }
-
-        impact = self cp_crosshairPos();
-        range  = self cp_camoRange();
-
-        best = undefined;
-        bestDist = range;
-        for (i = 0; i < level.players.size; i++)
-        {
-            p = level.players[i];
-            if (p == self || !isAlive(p)) continue;
-            if (level.teamBased && p.team == self.team) continue;
-            d = distance(impact, p.origin);
-            if (d < bestDist)
-            {
-                best = p;
-                bestDist = d;
-            }
-        }
-
-        if (isDefined(best))
-            best thread [[level.callbackPlayerDamage]](self, self, 500, 8, "MOD_RIFLE_BULLET", w, (0, 0, 0), (0, 0, 0), "body", 0);
-    }
 }
 
 // Scorestreaks: the game keeps each streak's "use it" function in level.killstreakfuncs, so the menu calls that

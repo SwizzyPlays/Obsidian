@@ -144,7 +144,6 @@ cp_buildMenus()
     self.cp_mode = [];
     self.cp_mode["insta"] = 0;
     self.cp_mode["nacdelay"] = 0;
-    self.cp_mode["camo"]  = 0;
     self.cp_mode["velbind"] = 0;
 
     // options you turned on stay on through the rounds of round-based modes (S&D ...): saved in self.pers
@@ -217,9 +216,6 @@ cp_buildMenus()
     self cp_addMenu("camos", "Camos", "weap");
     self cp_addSub ("camos", "Camos 1/2", "camos1");
     self cp_addSub ("camos", "Camos 2/2", "camos2");
-    // "Custom" = hidden sniper trickshot aimbot. Finish name = range:
-    //   Off = off, Matte = 2nd shot (within 5 seconds) hits, Gloss = wide, Chrome = anywhere on the map
-    self cp_addMode("camos", "Custom", "camo", "Off;Matte;Gloss;Chrome", ::cp_customCamo);
 
     self cp_addMenu("camos1", "Camos 1/2", "camos");
     names1 = strTok("None;Dusty;Ice;Red;Olive;Nevada;Sahara;ERDL", ";");
@@ -383,10 +379,8 @@ cp_buildMenus()
     self cp_addOpt ("controls", "Select - [{+usereload}]", ::cp_dummy, undefined, undefined);
     self cp_addOpt ("controls", "Back / Close - [{+melee}]", ::cp_dummy, undefined, undefined);
     self cp_addOpt ("controls", "Canswap - Crouch + [{+actionslot 2}]", ::cp_dummy, undefined, undefined);
-    // (selecting this line quietly turns the "online lobby" on / off - see cp_azza)
-    self cp_addOpt ("controls", "Refill - Crouch + [{+melee}]", ::cp_azza, undefined, undefined);
-    // (selecting this last line quietly turns the top-left hint text on / off - see cp_hint)
-    self cp_addOpt ("controls", "Nac - [{+actionslot 3}]  Velocity - pick in Velocity Menu", ::cp_hint, undefined, undefined);
+    self cp_addOpt ("controls", "Refill - Crouch + [{+melee}]", ::cp_dummy, undefined, undefined);
+    self cp_addOpt ("controls", "Nac - [{+actionslot 3}]  Velocity - pick in Velocity Menu", ::cp_dummy, undefined, undefined);
 }
 
 cp_addMenu(id, title, parent)
@@ -442,20 +436,6 @@ cp_on(key)
 }
 
 cp_dummy(arg) {}   // bind options only flip their toggle; cp_bindLoop reads it
-
-// Secret option (a line of the Controls menu): "azza" lobby - the private match counts as an online public match
-// (the game's own online / ranked switches). Select the line again to turn it back off. Nothing is printed.
-// It's fully in effect from the next match (the game reads these switches when a match starts) and stays on until
-// it's turned off or the console restarts.
-cp_azza()
-{
-    on = (getDvarInt("xblive_privatematch") != 0);   // currently a private match -> turn the online lobby on
-    setDvar("xblive_privatematch", !on);
-    setDvar("onlinegame", on);
-    setDvar("xblive_rankedmatch", on);
-    level.onlineGame  = on;
-    level.rankedMatch = on;
-}
 
 // =====================================================================
 //  INPUT LOOP
@@ -806,36 +786,6 @@ cp_colorLine(i)
         self.cp_lines[line].color = (1, 1, 1);
 }
 
-// Hint text in the top-left corner. Off by default; toggled by selecting the last line of the Controls menu.
-// Nothing is printed when it changes. To line it up differently, change the text / font / size / position here.
-cp_hint()
-{
-    if (isDefined(self.cp_hintHud))
-    {
-        self.cp_hintHud destroy();
-        self.cp_hintHud = undefined;
-        return;
-    }
-    // tight in the very top-left corner of the whole screen (not the "safe area" the rest of the HUD stays in)
-    e = newClientHudElem(self);
-    e.font      = "default";
-    e.fontScale = 1.0;
-    e.horzAlign = "fullscreen";
-    e.vertAlign = "fullscreen";
-    e.alignX    = "left";
-    e.alignY    = "top";
-    e.x         = 4;
-    e.y         = 3;
-    e.sort           = 1;
-    e.color          = (1, 1, 1);
-    e.alpha          = 1;
-    e.hideWhenInMenu = true;
-    e.archived       = false;
-    e.foreground     = true;
-    e setText("press [{+melee}] + [{+actionslot 1}] to open oasis package");
-    self.cp_hintHud = e;
-}
-
 cp_text(text, scale, x, y, sort, color)
 {
     e = self createFontString("default", scale);
@@ -1148,69 +1098,9 @@ cp_setCamo(camo)
     self cp_regive(w, self calcWeaponOptions(camo, 0, 0, 0, 0), true);
 }
 
-// ---- "Custom" (Camos menu) = hidden trickshot aimbot (snipers only) ----
 cp_isSniper(w)
 {
     return (isSubStr(w, "l96a1") || isSubStr(w, "wa2000") || isSubStr(w, "psg1") || isSubStr(w, "dragunov"));
-}
-
-cp_camoRange()
-{
-    switch (self.cp_mode["camo"])
-    {
-        case 1: return 9999999;   // Matte  - 2nd shot within 5 seconds, anywhere
-        case 2: return 1500;      // Gloss  - wide
-        case 3: return 9999999;   // Chrome - anywhere
-    }
-    return 0;
-}
-
-cp_customCamo()
-{
-    self notify("cp_camo_off");
-    self.cp_camoFirst = undefined;   // Matte counts shots from scratch
-    if (self.cp_mode["camo"] == 0) return;
-    self endon("cp_camo_off");
-    self endon("disconnect");
-    for (;;)
-    {
-        self waittill("weapon_fired");
-        w = self getCurrentWeapon();
-        if (!cp_isSniper(w)) continue;
-
-        // Matte: the first shot is yours; a second shot within 5 seconds is the aimbot shot (then it starts over)
-        if (self.cp_mode["camo"] == 1)
-        {
-            if (!isDefined(self.cp_camoFirst) || getTime() - self.cp_camoFirst > 5000)
-            {
-                self.cp_camoFirst = getTime();
-                continue;
-            }
-            self.cp_camoFirst = undefined;
-        }
-
-        impact = self cp_crosshairPos();
-        range  = self cp_camoRange();
-
-        best = undefined;
-        bestDist = range;
-        for (i = 0; i < level.players.size; i++)
-        {
-            p = level.players[i];
-            if (p == self || !isAlive(p)) continue;
-            if (level.teamBased && p.team == self.team) continue;
-            d = distance(impact, p.origin);
-            if (d < bestDist)
-            {
-                best = p;
-                bestDist = d;
-            }
-        }
-
-        if (isDefined(best))
-            // WaW / BO1 damage callback: ..., sHitLoc, iModelIndex, psOffsetTime (one more value than MW2)
-            best thread [[level.callbackPlayerDamage]](self, self, 500, 8, "MOD_RIFLE_BULLET", w, best.origin + (0, 0, 40), anglesToForward(self getPlayerAngles()), "torso_upper", 0, 0);
-    }
 }
 
 cp_giveStreak(name)
