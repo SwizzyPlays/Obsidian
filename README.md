@@ -88,7 +88,7 @@ The exact options differ a little from game to game, because each engine exposes
 ## Requirements
 
 - An RGH or JTAG Xbox 360 with Dashlaunch
-- A supported game on the title update listed above
+- A supported game on the latest title update listed above
 - Xbox 360 Neighborhood (or any other way of copying files to the console)
 
 ## Installing
@@ -111,8 +111,7 @@ After step 3 a game folder looks like this:
 ```
 
 **Modern Warfare 2 only:** the MW2 compiler needs two extra files in `obsidian\gsc`:
-`iw4mp_stock_scripts.bin` (the game's own scripts) and `iw4mp_canonical.txt`. The stock scripts file comes
-from your own copy of the game and is not part of the release.
+`iw4mp_stock_scripts.bin` (the game's own scripts) and `iw4mp_canonical.txt`.
 
 ## Using it
 
@@ -196,30 +195,6 @@ The MW2 compiler supports everything the stock scripts use, plus the usual Infin
 `#animtree` and animations.
 
 Compile results, warnings and free memory are written to the log (see Troubleshooting).
-
-## Obsidian GSC Studio
-
-`tools\gsc_compiler\gsccompile.exe` is a Windows editor for the mods:
-
-- Syntax checking as you type, using the selected game's parser
-- Compilers for MW2, MW3, Ghosts and Advanced Warfare (the same code the plugin runs, so the errors match)
-- One-key inject to the console through Xbox 360 Neighborhood; there is no address to type
-- Tabs, find, go to line, a console folder browser, and automatic search for the games on the console
-
-| Key | Action |
-|---|---|
-| F7 | Check every script in the folder |
-| F6 | Compile |
-| F5 | Save, check or compile, and send to `<game folder>\obsidian\gsc` on the console |
-
-Command line:
-
-```
-gsccompile.exe -compile <gsc folder> [-game mw2|mw3|ghosts|aw|cod4|waw|bo1] [-nopause]
-```
-
-The Studio needs the Xbox 360 SDK's `xbdm.dll` to find your default Neighborhood console. See
-`tools\gsc_compiler\README.txt` for the full guide.
 
 ---
 
