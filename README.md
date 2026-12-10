@@ -40,7 +40,7 @@ the plugin never touches a build it doesn't know.
 | Call of Duty: Modern Warfare 2 | TU9 | Working |
 | Call of Duty: Black Ops | TU11 | Working |
 | Call of Duty: Modern Warfare 3 | TU24 | Working |
-| Call of Duty: Ghosts | TU17 | Working, weapon camos still in progress |
+| Call of Duty: Ghosts | TU17 | Working |
 | Call of Duty: Advanced Warfare | TU17 | Working |
 | Call of Duty: Black Ops II | TU18 | Early stage (loads already-compiled scripts only) |
 | Borderlands 2 | TU14 and disc | Working (in-game trainer) |
@@ -57,7 +57,7 @@ the plugin never touches a build it doesn't know.
 | Custom main menu background | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – |
 | Custom loading screen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – |
 | Custom mod menu background | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Custom weapon camos | – | 1 at a time | 8 | 11 | 11 | in progress | – |
+| Custom weapon camos | – | 1 at a time | 8 | 11 | 11 | ✓ | – |
 | Instant class change | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 Borderlands 2 has its own in-game trainer with cfg support (`resources\bl2\buttons_default.cfg`).
@@ -130,25 +130,6 @@ is short on memory, so large files are safe, but small ones load faster.
 | `obsidian_camo_*.dds` | Weapon camos, see below |
 
 ### Weapon camos
-
-Each picture replaces one of the game's own camos on every gun that wears it.
-
-| Picture | MW2 | MW3 | BO1 |
-|---|---|---|---|
-| `obsidian_mainmenu_bg` | Woodland | – | Dusty |
-| `obsidian_camo_ice` | Digital | – | Ice |
-| `obsidian_camo_red` | Blue Tiger | – | Red |
-| `obsidian_camo_olive` | Urban | – | Olive |
-| `obsidian_camo_classic` / `snow` / `multicam` / `digital` | – | Classic / Snow / Multicam / Digital Urban | – |
-| `obsidian_camo_plasma` | Desert | Hex | Nevada |
-| `obsidian_camo_shards` | – | Choco | Berlin |
-| `obsidian_camo_neon` | Arctic | Snake | Tiger |
-| `obsidian_camo_gold` | Fall | Gold | Sahara |
-| `obsidian_camo_purple` | – | Blue | ERDL |
-| `obsidian_camo_amethyst` | – | Autumn | Warsaw |
-| `obsidian_camo_lava` | Red Tiger | Red | Siberia |
-
-Notes:
 
 - **Black Ops:** camos are applied when you open the mod menu in a match.
 - **World at War:** one custom weapon texture at a time (`primary_texture.dds` / `secondary_texture.dds`).
