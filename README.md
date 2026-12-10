@@ -155,16 +155,6 @@ Notes:
 - **Ghosts:** camo replacement is still being worked on.
 - A camo picture repeats across the gun, so seamless (tiling) pictures look best.
 
-### Switches
-
-Create an empty text file in `<game folder>\obsidian\` to turn a feature off. Ghosts currently has:
-
-| File | Turns off |
-|---|---|
-| `iw6_pics_off.txt` | Custom pictures and camos |
-| `iw6_theme_off.txt` | The purple menu theme |
-| `iw6_pregame_off.txt` | The pregame menu |
-
 ---
 
 ## cfg binds and macros
@@ -211,7 +201,7 @@ cl_yawspeed 850
 | `+attack`, `-attack`, `+usereload`, `+speed_throw`, `+frag`, `+smoke`, `+gostand`, `+melee`, `weapnext` ... | Press (`+`) or release (`-`) the game's own actions, exactly like the real buttons. |
 | `+left`, `+right`, `+lookup`, `+lookdown` | Turn and look. Speed comes from `cl_yawspeed` and `cl_pitchspeed`. |
 | `+forward`, `+back`, `+moveleft`, `+moveright` | Move. |
-| `+reload`, `+activate`, `+sprint`, `+prone`, `weapprev`, `goprone`, `gocrouch`, `togglecrouch` | PC command names, mapped to the console's equivalent. |
+| `+reload`, `+activate`, `+sprint`, `+prone`, `weapprev`, `goprone`, `gocrouch`, `togglecrouch` | Mapped to the console's equivalent. |
 | `+rshldr`, `+lstick`, `+dpad_right` ... | Press that controller button. |
 | `+name` (where `set +name "..."` exists) | Runs that text, like an alias. |
 | Anything else (`cl_yawspeed 1000`, `set ...`, a dvar and a value) | Passed to the game's console. |
@@ -236,8 +226,7 @@ Button names: `BUTTON_A`, `BUTTON_B`, `BUTTON_X`, `BUTTON_Y`, `BUTTON_LSHLDR`, `
 
 | Game | cfg binds |
 |---|---|
-| Modern Warfare 2, Modern Warfare 3, Ghosts, Advanced Warfare | Full system as described above |
-| World at War, Black Ops | `buttons_default.cfg` in the game's `obsidian` folder |
+| Modern Warfare 2, Modern Warfare 3, Ghosts, Advanced Warfare, World at War, Black Ops | Full system as described above |
 | Borderlands 2 | Its own cfg for the trainer (`buttons_default.cfg`) |
 | Call of Duty 4, Black Ops II | Not yet |
 
