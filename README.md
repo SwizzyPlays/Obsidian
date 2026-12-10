@@ -1,6 +1,6 @@
 # Obsidian
 
-Obsidian is a plugin for RGH / JTAG Xbox 360 consoles that adds mod support to
+Obsidian is a plugin for RGH / JTAG Xbox 360 consoles that adds various types of mod support to
 the Call of Duty series and Borderlands 2. 
 
 - GSC mod loading, with Obsidian's own script compiler on the games that shipped without one

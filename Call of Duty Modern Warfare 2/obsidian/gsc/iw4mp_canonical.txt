@@ -1,0 +1,1758 @@
+# MW2 TU9 MP canonical ids (field/variable names), recovered from the game. "name id" per line;
+# "?name" = used by the game's scripts, id not recovered yet.
+_clearalltextafterhudelem 2518
+_dmg 2472
+_effect 457
+_effect_keys 629
+_missing_fx 672
+_pipe_methods 2462
+_pipes 2455
+_sound 2467
+_statusmenu 251
+a 509
+ac130 1175
+ac130_num_flares 1449
+ac130_speed 1458
+ac130_use_duration 1448
+ac130player 1177
+accel 3172
+action_v 2299
+activated 1033
+activecounteruavs 3271
+activeuavs 3270
+addtime 59
+adjflags 3702
+adrenalineinfo 245
+airdropcratecollision 3289
+airplane 3097
+airstrikedamagedents 3120
+airstrikedamagedentscount 3119
+airstrikedamagedentsindex 3121
+airstrikefx 3093
+airstrikeheightscale 3157
+airstrikeinprogress 1898
+airstriketype 3108
+alarm_annoyance 1956
+alarm_interval 1954
+alias 83
+alignx 529
+aligny 530
+alivecount 1677
+allies 1144
+allowenemyspectate 2677
+allowfreespectate 2676
+allowweapons 2989
+alpha 61
+alsodamageparent 2238
+alternates 1550
+altitudepolls 2911
+amount 913
+angleoffset 2499
+angles 27
+anglesondeath 1285
+anglesonkill 1287
+animsapplied 2393
+antithreat 3451
+aplanted 3869
+archive 3262
+archived 892
+archivetime 130
+area 2053
+armorpiercingmod 882
+array 230
+artillerydangercenters 1590
+assistedsuicide 2689
+assists 1778
+attachedusemodel 3040
+attacker 866
+attackerdata 1293
+attackerent 2839
+attackerinlaststand 1307
+attackernum 2755
+attackeronground 1305
+attackers 1290
+attackerstance 1308
+autoassign 2651
+autoresettime 3017
+awards 2907
+awardxp 1430
+axis 1143
+b 428
+badplace_cylinder_func 2377
+badplace_delete_func 2378
+badplaceradius 2249
+badplaceteam 2250
+badtarget 3535
+bar 705
+barfrac 707
+base_button_text 2590
+basealpha 2587
+baseeffect 3709
+baseeffectforward 3698
+baseeffectpos 3700
+baseeffectright 3699
+basefontscale 714
+basename 822
+baseyaw 2004
+beingartilleryshellshocked 3124
+bestminitarget 3545
+besttarget 3184
+bfacade 2497
+birthtime 2830
+blockedoff 2055
+body 2828
+bombdistance 3771
+bombexploded 195
+bombowner 3756
+bombplanted 3743
+bombsite 1909
+bombsquadicon 1051
+bombsquadicons 844
+bombsquadids 845
+bombtimer 1743
+bombzones 3749
+bonusupdatetotal 1792
+borienttoplayeryrot 2495
+bounding_box 2190
+bounds 1947
+bp 2845
+bplanted 3870
+bposedstyle 2494
+branchnodes 3561
+breathingstoptime 2796
+brinkofdeathkillstreak 1279
+brush_shown 488
+btreeorient 2496
+bufferedchildstats 749
+bufferedstats 748
+burstmax 3345
+burstmin 3344
+button 612
+button_is_kb 570
+buttonclick 569
+buttonisheld 549
+c130 3337
+c4 1032
+c4array 1020
+c4explodethisframe 963
+callback 1250
+callbackcodeendgame 1654
+callbackhostmigration 1657
+callbackplayerconnect 1643
+callbackplayerdamage 1085
+callbackplayerdisconnect 1644
+callbackplayerkilled 1649
+callbackplayerlaststand 1655
+callbackplayermigrated 1656
+callbackstartgametype 1642
+cameramodel 1481
+canbeplaced 3358
+cancelmode 3655
+canpickupobject 2972
+capturetime 3711
+capzones 3793
+car_alarm_org 2399
+car_damage_owner_recorder 2370
+caralarm 2394
+carriedby 3361
+carrier 2986
+carryflag 900
+carryicon 209
+center 592
+challengedata 1251
+challengeinfo 1281
+changingdirection 3514
+changingweapon 253
+character_index_cache 1167
+child 738
+children 692
+chopper 1178
+chopper_fx 3193
+civilianjetflyby 1463
+civilianjetflyby_timer 1897
+claimplayer 3000
+claimteam 2999
+clampedhealth 1278
+class 132
+classindex 767
+classmap 760
+classname 774
+classtablename 762
+claymorearray 1021
+claymoredetectionconeangle 949
+claymoredetectiondot 950
+claymoredetectiongraceperiod 952
+claymoredetectionmindist 951
+claymoredetectionradius 1609
+claymoredetonateradius 953
+claymoremodelcenteroffset 1607
+cleartextmarker 534
+clientid 261
+clip 2396
+cliptoremove 2232
+closedlist 3620
+closedlistid 3633
+cobra_missile_models 3408
+code_classname 2140
+color 443
+colorindex 606
+combathighicon 894
+combathighoverlay 891
+combathightimer 893
+commonstarttime 2209
+compassicons 2980
+connected 2642
+connectedpostgame 1687
+connectpathsfunction 478
+connecttime 2647
+console 930
+context_sensative_dialog_timeouts 1472
+continuedamage 2270
+coord 3136
+copier 2007
+copy_bar 2008
+cosine 1453
+count 506
+cpm 3740
+crashed 1465
+cratefuncs 3308
+cratemaxval 3301
+cratetype 2703
+cratetypes 3296
+create_fx_menu 675
+createfx 518
+createfx_centerprint 537
+createfx_draw_enabled 547
+createfx_enabled 479
+createfx_hudelements 524
+createfx_inputlocked 557
+createfx_lockedlist 546
+createfx_loopcounter 519
+createfx_options 591
+createfx_selecting 555
+createfxcursor 568
+createfxent 503
+createfxhudelements 523
+createfxmasks 680
+crosshair 527
+crosshair_value 2541
+curorigin 2975
+curprogress 2889
+currentcaralarms 2208
+currentlylocked 1216
+currentlylocking 1215
+currentstate 2349
+damage 495
+damage_type 2325
+damageblockedtotal 878
+damagecallback 1653
+damagecenter 150
+damagedplayers 2632
+damageinfo 2844
+damageinfocolorindex 2847
+damageinfovictim 2848
+damageisfromplayer 2364
+damageorigin 1084
+damageowner 2289
+damagetaken 3452
+damagetype 1976
+dangerforwardpush 3106
+dangermaxradius 3104
+dangerminradius 3105
+dangerovalscale 3107
+darkscreenoverlay 1483
+data 1253
+dataname 90
+dd 194
+ddbombmodel 3860
+ddtimetoadd 196
+deathanimduration 1648
+deaths 1310
+deathtime 2690
+defaultclass 761
+defaultvalue 93
+defconpointmod 3076
+defusetime 3747
+defusing 3876
+delay 343
+density 2498
+description 684
+descriptor 3733
+desired_accel 3491
+desired_speed 3490
+destroyedcount 2424
+destroyedcounttimeout 2425
+destructible 2287
+destructible_badplace_radius_multiplier 2371
+destructible_explosion_radius_multiplier 2380
+destructible_health_drain_amount_multiplier 2372
+destructible_parts 2225
+destructible_spotlight 2412
+destructible_type 474
+destructibleframequeue 2427
+destructibles 1061
+destructiblespawnedents 2207
+destructiblespawnedentslimit 2206
+destuctableinfo 2223
+detectexplosives 843
+detectid 1050
+dflags 1651
+dialog 108
+dir 1076
+direction 743
+disable_destructible_bad_places 2375
+disablebadplace 2376
+disabled 1034
+disabledoffhandweapons 466
+disabledusability 463
+disabledweapon 464
+disabledweaponswitch 465
+disablespawning 1675
+discardtime 127
+disconnect_paths 489
+disconnected 1113
+disconnectpathsfunction 490
+dist 447
+distmoved 1994
+distsq 1058
+distsum 1581
+dmg 1980
+doingfinalkillcamfx 2769
+domflags 3694
+dont_auto_balance 1142
+dontallowexplode 2362
+doorangle 2003
+doorent 2002
+drawfriend 3081
+drawn 516
+droppeddeathweapon 972
+droptype 3300
+duration 250
+e 2100
+earned 1428
+earthquakeradius 2273
+earthquakescale 2272
+eattacker 1078
+effect_list_offset 576
+effect_list_offset_max 679
+effectid 671
+einflictor 1077
+element 219
+elemtype 704
+elevator_accel 2063
+elevator_aggressive_call 2071
+elevator_callbutton_link_h 2059
+elevator_callbutton_link_v 2058
+elevator_callbuttons 2074
+elevator_decel 2064
+elevator_innerdoorspeed 2067
+elevator_interrupted 2091
+elevator_motion_detection 2073
+elevator_speed 2066
+elevators 2057
+emodel 2173
+empplayer 277
+enabled 2169
+end 231
+end_pos 2011
+ender 501
+endgame 885
+endgameontimelimit 3665
+endnode 3520
+enemieskilledintimewindow 1451
+enemyflagstatusicon 3797
+enemyflagstatustext 3798
+enemymodel 3316
+enemytrigger 908
+engine_fxs 1873
+ent 202
+ent1 338
+enterfunc 2024
+entities 43
+entity 42
+entityheadicon 1130
+entityheadiconoffset 1131
+entityheadicons 1125
+entityheadiconteam 1129
+entnum 2026
+environment 1146
+estate 2082
+excludelist 46
+exclusive 2915
+exitfunc 2025
+exploded 480
+exploderindex 3751
+exploding 2312
+explosiveinfo 1249
+explosivekills 1257
+extraspawnpoints 1543
+f 3624
+fauxdead 236
+fileprint_launcher 469
+fileprintlauncher_linecount 468
+finalkill 1255
+finished_spawning 2027
+firsttimedamaged 2688
+flag 351
+flagbasefxid 3684
+flagmodel 3778
+flagname 269
+flags 388
+flash_fxs 1874
+flashduration 1120
+flashendtime 350
+flashrumbleduration 1121
+floor_override 2079
+flytime 3127
+font 712
+fontheight 715
+fontscale 532
+force_max 1936
+force_min 1937
+forcedtarget 3525
+forceexploding 2361
+forcespectatorclient 128
+foreground 531
+forward 28
+forwardgraphid 3597
+frac 706
+frames 3499
+friendlyfire 1017
+friendlyfiredisabledfordestructible 2395
+friendlyflagstatusicon 3795
+friendlyflagstatustext 3796
+friendlymodel 3315
+from 1072
+func 18
+func_destructible_crush_player 2407
+func_position_player 522
+func_position_player_get 575
+func_process_fx_rotater 573
+func_updatefx 620
+fx 456
+fx_airstrike_afterburner 3102
+fx_airstrike_contrail 3103
+fx_highlightedent 572
+fx_rotating 554
+fx_time 2465
+fxcost 2246
+fxhudelements 611
+fxid 504
+fxname 2244
+g 427
+gameended 752
+gameendtime 1713
+gameobject 3831
+gameskill 2390
+gametypestarted 1641
+generic_index 353
+getnodefunction 487
+getspawnpoint 4
+glowalpha 1353
+glowcolor 1349
+goalnode 3475
+godmode 2367
+gotpullbacknotify 1019
+graphnode 3586
+graphnodes 3519
+grenadeimpactdeath 2240
+grenades 1060
+group 109
+groupnum 1470
+groups 1474
+guid 280
+guy 1498
+h 3623
+halftimesubcaption 1711
+halftimetype 1712
+hardcoremode 282
+hardpointtype 1254
+harrier 1189
+harrier_afterburnerfx 3101
+harrier_deathfx 3100
+harrier_smoke 3099
+harriers 1187
+hasdonecombat 887
+hasradar 3280
+hasriotshield 809
+hasriotshieldequipped 810
+hasspawned 197
+headicon 1127
+headiconteam 2725
+headshots 2671
+health 288
+healthdrain 2373
+healthoverlaycutoff 1328
+healthregendisabled 2792
+healthregenerationstreak 1327
+heatlevel 3364
+height 301
+heightoffset 2544
+heli_armor_bulletdamage 3392
+heli_crash_nodes 3380
+heli_missile_rof 3381
+heli_sound 3409
+heli_start_nodes 3377
+heli_target_recognition 3389
+heli_turretclipsize 3386
+heli_type 3411
+heli_types 3376
+heli_visual_range 3387
+helidialog 3399
+helis 1603
+helitargetorigin 3413
+helitype 3401
+hidden 716
+hidewhendead 3979
+hidewheninmenu 1354
+hitloc 869
+hitlocinited 2646
+hitsthismag 975
+horzalign 697
+hostmigrationcontrolsfrozen 2728
+hostmigrationreturnedplayercount 2653
+hostmigrationtimer 212
+hotpotato 3768
+hp 1929
+hud 1818
+hud_controler 2533
+hud_damagefeedback 1238
+hud_scorepopup 1793
+huditem 1454
+icon 1124
+icon2d 3779
+iconcaptureflag2d 3785
+iconcaptureflag3d 3784
+icondefendflag2d 3787
+icondefendflag3d 3786
+iconescort2d 3781
+iconescort3d 3780
+iconkill2d 3783
+iconkill3d 3782
+iconreturnflag2d 3789
+iconreturnflag3d 3788
+iconwaitforflag2d 3791
+iconwaitforflag3d 3790
+id 577
+idamage 1079
+idflags 1043
+idflags_no_armor 1659
+idflags_no_knockback 1660
+idflags_no_protection 1666
+idflags_no_team_protection 1665
+idflags_passthru 1667
+idflags_penetration 1045
+idflags_radius 1658
+idflags_shield_explosive_impact 1662
+idflags_shield_explosive_impact_huge 1663
+idflags_shield_explosive_splash 1664
+idflags_stun 1661
+inc4death 1303
+incomingmissile 1478
+increment 91
+index 107
+infected 1246
+inflictor 1650
+inframes 1709
+ingraceperiod 804
+inited 1542
+initedentityheadicons 1122
+inovertime 3776
+intensity 2009
+interactteam 2988
+interval 286
+inuse 2873
+isadestructable 149
+isaifunc 2365
+isarena 3039
+isbombcarrier 1302
+iscooked 1022
+isdefusing 1301
+isenabled 270
+isflashing 3060
+isplanting 1300
+isplayer 148
+isprimary 1294
+isradarblocked 3281
+issentry 153
+isshown 3008
+issniper 808
+issp 423
+javelinlockmisses 1210
+javelinstage 1207
+javelintarget 1029
+jet_engine_fx 1875
+jet_flash_fx_blink 1878
+jet_flash_fx_green 1877
+jet_flash_fx_red 1876
+jet_flight_time 1895
+jet_fly_vec 1892
+jet_flyto 1872
+jet_parts 1871
+joining_team 2720
+jugg 2846
+kc_icon 2768
+kc_othertext 2767
+kc_skiptext 2766
+kc_timer 2765
+keyobject 3019
+kid 1431
+kill_streak 2649
+killcam 2754
+killcament 2841
+killcamentity 129
+killcamentityindex 2756
+killcamentitylookat 2840
+killcamentitystarttime 2757
+killcamlength 2763
+kills 1311
+label 739
+largeprojectiledamage 3231
+lastattacker 2825
+lastcampchecked 2957
+lastcaralarmtime 2400
+lastcarexplosiondamagelocation 2387
+lastcarexplosionlocation 2388
+lastcarexplosionrange 2389
+lastcarexplosiontime 2386
+lastclaimteam 3001
+lastclaimtime 3002
+lastclass 766
+lastdamagewasfromenemy 1326
+lastdeathpos 2826
+lastdroppableweapon 974
+lastgrenadesuicidetime 2650
+lasthelidialogtime 3400
+lasthittime 971
+lastnonuseweapon 3041
+lastsighttracetime 1568
+lastslowprocessframe 104
+lastspawnedplayer 1545
+lastspawnpoint 1560
+lastspawntime 1546
+laststand 1316
+laststandstarttime 2820
+laststate 3454
+laststatustime 1767
+lasttimedamaged 2823
+lastupdatetime 711
+lastwave 1738
+leaderdialogactive 118
+leaderdialoggroup 117
+leaderdialoggroups 119
+leaderdialoglocalsound 122
+leaderdialogqueue 121
+length 1863
+lettertonumber 825
+levelflags 273
+lifeid 267
+light 1961
+lightent 1999
+lightfxfunc 3403
+lightrigs 1989
+lights 1985
+lightson 1984
+linkdirs 3585
+linkinfos 3607
+linklengths 3608
+links 3582
+linkstartnodes 3595
+littlebird 1195
+littlebirds 3295
+livescount 1676
+loadoutprimarycamo 177
+loadoutsecondarycamo 782
+location 528
+locktarget 1521
+lookahead 3981
+looper 498
+loopingsoundstopnotifies 2313
+looprate 2248
+loopsound_ent 496
+lowermessage 60
+lowermessages 52
+lowertextfontsize 1387
+lowertexty 1388
+lowertextyalign 1389
+lowertimer 62
+lowresbackground 3978
+lowspawn 3303
+maingunpointorigin 3177
+mapcenter 8
+mapsize 3164
+master 497
+matchbonus 1408
+maxallowedteamkills 1731
+maxclients 1133
+maxdamage 1844
+maxdestructions 2426
+maxdist 589
+maxfontscale 1819
+maxhealth 289
+maxlives 268
+maxlogclients 2707
+maxrank 1782
+maxs 1537
+maxtime 1639
+maxvalue 134
+meansofdeath 271
+menu 898
+mgturret 3441
+mgturretleft 3442
+mgturretright 3443
+mindamage 1845
+mindist 1525
+mins 1536
+minvalue 133
+missile 1026
+missiles 3173
+missilesforsighttraces 1024
+missiletarget 1523
+missioncallbacks 1242
+mode 3318
+model 476
+modeldestroyed 3351
+modeldummy 2233
+modeldummyon 2224
+modelindex 1652
+modelplacement 3349
+modelplacementfailed 3350
+models 2183
+modelusesprefab 2543
+modifiers 1273
+momentum 3363
+mortareffect 3094
+motion_trigger 2090
+moveto_floor 2085
+movetracker 1983
+movetrackers 2029
+mp_createfx 517
+msg 304
+msg1 362
+msg2 363
+name 53
+name1 1466
+name2 610
+namestring 183
+nearbypenalty 1623
+nearbyspawns 3690
+neardistance 2429
+nearspawns 3838
+neutraltarget 3512
+newweapon 817
+nextnode 3489
+node 2458
+node1 3634
+node2 3635
+nodescore 3427
+non_player_damage 2309
+nonewtarget 3210
+notifydamageafterframe 2398
+notifystring 185
+nukecrate 3322
+nuked 278
+nukedetonated 1486
+nukeincoming 1749
+nukeinfo 3656
+nuketimer 3654
+nukevisioninprogress 1447
+num 99
+numareas 1849
+numcaps 3741
+numenemiesclose 3518
+numflares 1480
+numgametypereservedobjectives 2968
+numplayersatlastupdate 1578
+numtouching 2998
+object 241
+objectivebased 192
+objectivepointsmod 1730
+objectivescaler 896
+objid 290
+objidallies 2981
+objidaxis 2982
+objidenemy 3321
+objidfriendly 3320
+objidpingenemy 2984
+objidpingfriendly 2983
+objpoint_alpha_default 3058
+objpointnames 3057
+objpoints 2985
+objpointscale 3059
+objpointsize 3049
+offset 513
+offset3d 2978
+old_origin 1883
+omaclasschanged 862
+onbeginuse 3023
+oncantuse 3021
+ondrop 2993
+onelefttime 1274
+onenduse 3004
+onlinegame 240
+onpickup 2994
+onplayerkilled 2829
+onspawnplayer 2640
+onuse 3020
+onxpevent 1435
+openlist 3619
+openlistid 3632
+opentime 2005
+option 604
+org 441
+org2 431
+orgorg 2546
+origin 24
+originalowner 1023
+originoffset 2271
+other 361
+otherdir 3589
+otherteam 68
+otspawned 3767
+outdoor_motion_light 1997
+outerspawns 3839
+outframes 1820
+outside 1548
+overheated 3365
+overrider 2080
+owner 266
+ownersattacker 985
+ownerteam 1049
+p 454
+paintadd 2531
+painter_player 2532
+painter_spmp 621
+painter_startgroup 2517
+parent 687
+parentnode 3631
+partindex 2242
+partinfo 2292
+partlist 2354
+partname 1042
+parts 2130
+pathgoal 3169
+pathstart 3130
+patientzeroname 1245
+pausemax 3347
+pausemin 3346
+perkicon 1717
+perkindex 769
+perkmap 1243
+perkname 223
+perks 224
+perksetfuncs 225
+perkunsetfuncs 227
+pers 11
+physicsonexplosion 2239
+physicssphereforce 1456
+physicssphereradius 1455
+pipesdamage 2473
+place 1313
+placement 818
+plague 1247
+plane 1908
+planemodel 1176
+planttime 3746
+played 1468
+player 48
+player_damage 2308
+playerforward 3640
+players 47
+playerslookingforsafespawn 3666
+playerspawnpos 909
+playerweapon 1495
+point 688
+poison 1850
+pos 299
+positionarray 2958
+postgamenotifies 1724
+postgamepromotion 1365
+postroundtime 1714
+previewmodels 2525
+previousdeaths 2910
+prevpos 1320
+prevradio 3844
+prevradio2 3845
+primaryprogressbarfontsize 729
+primaryprogressbarheight 725
+primaryprogressbartextx 731
+primaryprogressbartexty 730
+primaryprogressbarwidth 726
+primaryprogressbarx 728
+primaryprogressbary 727
+primarytarget 3437
+primaryweapon 764
+priority 50
+process 364
+processingkilledchallenges 1318
+proxbar 1718
+proxbartext 1719
+ps3 1759
+psoffsettime 131
+queuename 214
+queues 215
+quickmessagetoall 10
+r 426
+radarmode 3269
+radiationoverlay 1851
+radiationsound 1853
+radios 3840
+radius 300
+rankedmatch 238
+ranktable 1781
+rateofchange 708
+realorigin 378
+realtext 2576
+receivedamagefromparent 2241
+recentdamageamount 3453
+recentshieldxp 2637
+reclaimedreservedobjectives 291
+ref 92
+refstring 850
+relativepoint 691
+relativeteam 3028
+remotehelidist 3421
+remotehelilos 3418
+remotemissileinprogress 1899
+requireddeathcount 3125
+requiredmapaspectratio 1822
+respawntimerstarttime 2601
+result 1225
+reversegraphid 3598
+revived 2618
+right 445
+rockets 3240
+roundswitch 145
+roundswitchdvar 142
+roundswitchmax 144
+roundswitchmin 143
+rumbleduration 1119
+sabbomb 3770
+sameshotdamage 2827
+saved_actionslotdata 166
+score 191
+scoreinfo 1779
+scoremode 3769
+scr_sound 16
+script 521
+script_accel 3485
+script_airspeed 3484
+script_bulletshield 2368
+script_delay 14
+script_destruct_collision 2397
+script_destructable_area 2051
+script_exploder 634
+script_fxid 635
+script_gameobjectname 2842
+script_label 3056
+script_linkname 396
+script_linkto 449
+script_noflip 2418
+script_noteworthy 395
+script_paintergroup 2512
+script_radius 641
+script_type 3072
+scripted_elems 2574
+scriptperks 226
+secondarytarget 3438
+secondaryweapon 807
+selected_fx 544
+selected_fx_ents 545
+selectedclass 1721
+selectedmove_forward 539
+selectedmove_right 540
+selectedmove_up 538
+selectedrotate_pitch 541
+selectedrotate_roll 542
+selectedrotate_yaw 543
+sentry 151
+sentrygun 3356
+sentrysettings 3343
+sentrytype 3342
+sessionstate 1059
+sessionteam 1137
+setspawnpoint 903
+shieldbullethits 2636
+shielddamage 2635
+shieldtrasharray 2814
+shitloc 1315
+showforteam 911
+showingfinalkillcam 1680
+sights 1564
+sighttracepoint 1544
+site 3881
+slidevelocity 3972
+smeansofdeath 1080
+smoking 3232
+soda_array 1926
+soda_count 1927
+sort 533
+sound 44
+soundalias 77
+sounds 1469
+spam_density_scale 2519
+spam_group_hudelems 2540
+spam_maxdist 2524
+spam_model_circlescale_accumtime 2530
+spam_model_circlescale_lasttime 2529
+spam_model_current_group 2542
+spam_model_group 2492
+spam_model_radius 2523
+spam_models_customheight 2528
+spam_models_customrotation 2547
+spam_models_flowrate 2522
+spam_models_iscustomheight 2527
+spam_models_iscustomrotation 2526
+spamed_models 2521
+spaming_models 2520
+spawn_all 3681
+spawn_allies 3765
+spawn_allies_planted 3766
+spawn_allies_start 3683
+spawn_attackers 3864
+spawn_attackers_a 3865
+spawn_attackers_b 3866
+spawn_attackers_start 3868
+spawn_axis 3763
+spawn_axis_planted 3764
+spawn_axis_start 3682
+spawn_defenders 3861
+spawn_defenders_a 3862
+spawn_defenders_b 3863
+spawn_defenders_start 3867
+spawnfire 860
+spawnflags 477
+spawnglow 858
+spawnglowmodel 857
+spawnmaxs 7
+spawnmins 6
+spawnpoint 13
+spawnpointname 1538
+spawnpoints 12
+spawnpos 2639
+spawntime 801
+speakers 2902
+spectateoverride 2673
+spectator 2652
+speed 2017
+speedtype 3516
+splashqueue 1359
+splashrotation 2243
+splatter 3980
+splitscreen 5
+sprimaryweapon 1283
+sprintdistthissprint 1319
+standardspeed 3501
+start 25
+start_pos 2010
+startnode 3407
+startpos 2558
+startradius 1056
+starttime 124
+stateindex 2226
+stats 94
+statusicon 1684
+statusmenu 252
+stealthbombfx 3096
+stingerfxid 954
+stingerlostsightlinetime 1172
+stingertarget 1028
+stored_ents 600
+stow_priority_model_array 959
+streakcount 1344
+streakname 836
+string 424
+struct 1
+struct_class_names 389
+suicides 2670
+sweapon 1081
+switching_teams 2672
+tablename 771
+tag 84
+tag_origin 467
+tag_stowed_back 987
+tag_stowed_hip 988
+tagname 242
+tank 1625
+tankfire 3530
+tankinuse 3503
+tanks 1604
+target 394
+targetent 3226
+targetname 392
+targetpos 648
+targets 1186
+team 45
+teambalance 1132
+teambased 189
+teamcount 1149
+teamemped 276
+teamflags 3792
+teamkillsthisround 1324
+teamlimit 1138
+teamprogressbarfontsize 735
+teamprogressbarheight 732
+teamprogressbartexty 736
+teamprogressbarwidth 733
+teamprogressbary 734
+teamspawnpoints 1541
+teamusetexts 2997
+teamusetimes 2996
+text 54
+textalpha 601
+threatlevel 3450
+throwinggrenade 173
+tierid 1336
+time 55
+timelastfired 3510
+timelimitoverride 1699
+timeoffset 1647
+timeout 342
+timepaused 1716
+timeplayed 1136
+timer 17
+timerpausetime 126
+timerstopped 125
+timerstoppedforgamemode 1746
+timeslice 863
+timeuntilrespawn 2760
+tispawndelay 2609
+tispawnposition 904
+to 1073
+tographid 3616
+tographnode 3615
+tolerance 1957
+totalaltitudesum 2912
+totaldamage 2428
+touchlist 1993
+touchtriggers 1870
+trace 30
+trigger 294
+trigger_off 379
+tweakablesinitialized 929
+type 182
+typeofstrike 3134
+uavmodel 3273
+uavmodels 1191
+uiparent 696
+unique_id 360
+updateddmscores 1768
+usebar 901
+usedby 3323
+usedweapons 1266
+useobj 3701
+userate 2890
+usestartspawns 1729
+usetext 3022
+usetime 2891
+useweapon 2977
+usingonlinedataoffline 239
+usingremote 210
+v 475
+validattackers 2234
+validdamagecause 2236
+validdamagezone 2235
+value 82
+var1 365
+var2 366
+var3 367
+vdir 1646
+vec 402
+veh_brake 3976
+veh_pathdir 3513
+veh_pathspeed 3973
+veh_pathtype 3974
+veh_speed 3328
+veh_throttle 3977
+veh_topspeed 3975
+veh_transmission 3517
+vehicle 1317
+vertalign 698
+victim 865
+victimonground 1304
+visibleteam 2992
+visuals 2974
+vm_damaged_model 1920
+vm_fx_loc 1918
+vm_launch_from 1916
+vm_launch_to 1917
+vm_normal 1913
+vm_normal_model 1919
+vm_soda_model 1921
+vm_soda_start_angle 1923
+vm_soda_start_pos 1922
+vm_soda_stop_angle 1925
+vm_soda_stop_pos 1924
+vpoint 1645
+waiting_for_queue 2310
+waitingtospawn 2613
+waittime 85
+wantsafespawn 2617
+wasaliveatmatchstart 1309
+waschained 1044
+wasdamaged 1047
+wasdamagedfrombulletpenetration 1046
+waswinning 1765
+watchdvars 184
+wavedelay 1737
+waveplayerspawnindex 1739
+wavespawnindex 2603
+weapon 89
+weaponindex 768
+weaponinfo 1108
+weaponlist 852
+weaponname 256
+weaponrefs 851
+weaponreloadtime 1457
+weight 1567
+weighteddistsum 1579
+width 701
+winner 1314
+winners 2914
+x 311
+xenon 3664
+xoffset 690
+xpgains 138
+xpupdatetotal 1791
+y 312
+yaw 614
+yoffset 689
+z 313
+zoffset 3198
+?_destructible_preanims
+?_loadstarted
+?_pipe_fx_time
+?_script_exploders
+?_useperkenabled
+?ac130inuse
+?ac130lifeid
+?ac130queue
+?action_func
+?actionslots
+?active_button
+?activeplayers
+?adrenaline
+?afk
+?airdropcrates
+?airdropmarker
+?alarm_playing
+?aliveplayers
+?allowvote
+?anim_gunhand
+?anim_guninhand
+?anim_prop_models
+?animation
+?areadescentpoints
+?areaent
+?arenaflag
+?armorvestmod
+?assetname
+?atbrinkofdeath
+?attackerposition
+?attackertable
+?attractor
+?award1_ref
+?award2_ref
+?baseangles
+?baseheight
+?baseorigin
+?baseweapon
+?baseweaponlist
+?basewidth
+?bcsounds
+?beingrevived
+?bestspawnflag
+?blastshieldmod
+?bombdefused
+?bombdefusetrig
+?bombplantedtime
+?bombsplanted
+?bombstrike
+?botclasses
+?bothbarrels
+?breakable_light
+?buckets
+?bulletdamagemod
+?c4death
+?c4deatheffect
+?camoindex
+?cancelkillcam
+?candocombat
+?capturednuke
+?carriervisible
+?carryobject
+?character_head_index
+?claimtrigger
+?class_num
+?classgrenades
+?classtweaks
+?clientmatchdataid
+?clienttweakables
+?clipammol
+?clipammor
+?collision
+?combathigh
+?concussionendtime
+?copter
+?copter_accellookahead
+?copter_maxaccel
+?copter_maxvel
+?copter_rotspeed
+?coptercenteroffset
+?copterexplosion
+?copterfinalexplosion
+?coptermodel
+?coptermoverunning
+?coptertargetoffset
+?createclientfontstring_func
+?created_destructibles
+?crib_debug
+?csv
+?csv_lines
+?curclass
+?curdof
+?current_target
+?currentweapon
+?currentweaponatspawn
+?damagetrig
+?dangerclosemod
+?dangerteam
+?ddbomb
+?dead
+?debug_reflectionobject
+?debugspawning
+?defaultexception
+?defconmode
+?defconstreakadd
+?defendloc
+?delayplayer
+?desireddir
+?desireddirentity
+?desireddirentityoffset
+?destdir
+?destroyedobject
+?destroytime
+?didstatusnotify
+?diehardmode
+?displaymoney
+?dofdefault
+?doingsplash
+?dontascend
+?doprematch
+?droppedlootnames
+?dummy_mover
+?dvar
+?earnedmoney
+?earthquake
+?ejected
+?elevator_debug
+?elevator_music
+?elevator_outterdoorspeed
+?elevator_return
+?elevator_waittime
+?empendtime
+?end_angle
+?endgameicon
+?endgametime
+?endgametimer
+?enemies
+?entarray
+?entcounts
+?entgroups
+?exception
+?exploderfunction
+?explosivedamagemod
+?extractiontime
+?extractionzone
+?extradelay
+?extraperks
+?extraspawnpointsused
+?failures
+?fake
+?fakeclassname
+?fakelag
+?fauxperks
+?fileprint
+?fileprint_entitystart
+?fileprint_filename
+?fileprint_mapentcount
+?fileprintlinecount
+?finaldest
+?finalzdest
+?first_frame
+?firstkillstreakearned
+?flag_struct
+?flagcaptured
+?flagreturntime
+?flags_lock
+?flashfrac
+?fogcolor
+?fogexphalfplane
+?fogfraction
+?fogmaxopacity
+?fognearplane
+?font_color
+?font_size
+?forcedend
+?forcespawnnearteammates
+?forfeitinprogress
+?freeplayers
+?friendlydamage
+?friends
+?func_create_loopsound
+?func_loopfxthread
+?func_oneshotfxthread
+?fx_heli_dust
+?fx_heli_water
+?fxent
+?fxfireloopmod
+?fxstart
+?fxstop
+?gametweaks
+?gametype
+?getnodearrayfunction
+?graceperiod
+?graphid
+?greatestuniqueplayerkills
+?grenade_array
+?gtnw
+?gunner
+?halftimeroundenddelay
+?hardpointtweaks
+?hatmodel
+?headmodel
+?healthclamped
+?heli_angle_offset
+?heli_attract_range
+?heli_attract_strength
+?heli_debug
+?heli_forced_wait
+?heli_leave_nodes
+?heli_loop_nodes
+?heli_maxhealth
+?heli_missile_friendlycare
+?heli_missile_target_cone
+?heli_target_spawnprotection
+?heli_targeting_delay
+?heli_turretreloadtime
+?heliridelifeid
+?hintmessage
+?hits
+?hollowpointdamagemod
+?hostforcedend
+?hostname
+?hqautodestroytime
+?hqdestroyedbytimer
+?hqdestroytime
+?hqrevealtime
+?hqspawntime
+?hudsetpoint_func
+?hudtweaks
+?iconcapture2d
+?iconcapture3d
+?icondefend2d
+?icondefend3d
+?iconname
+?iconoffset
+?iconoverlay
+?icontarget2d
+?icontarget3d
+?idflagstime
+?inc
+?infinalstand
+?init_animatedmodels
+?initforweapontests
+?initgametypeawards
+?inlaststand
+?intermission
+?intransit
+?inventory_array
+?ischeater
+?isresetting
+?isstuck
+?isteamspeaking
+?isvip
+?item
+?javelinlockstarttime
+?javelinlostsightlinetime
+?javelinnormals
+?javelinpoints
+?javelintargetnormal
+?javelintargetpoint
+?javelinuseentered
+?killedby
+?killedinuse
+?killedplayers
+?killedplayerscurrent
+?killsthislife
+?killstreakfuncs
+?killstreakmod
+?killstreakrewards
+?killstreakrounddelay
+?killstreaks
+?killstreakscaler
+?killstreaksetupfuncs
+?killstreakspecialcaseweapons
+?killstreakweapons
+?kothmode
+?laseroff_func
+?laseron_func
+?last_displayed_ent
+?last_sentry
+?lastattackedshieldplayer
+?lastattackedshieldtime
+?lastcampkilltime
+?lastdeathicon
+?lasthostmigrationstate
+?lastkilledby
+?lastkilledplayer
+?lastkilllocation
+?lastkillstreak
+?lastkilltime
+?lastlegitimateattacker
+?lastlosttime
+?lastradiotransmission
+?laststandparams
+?laststatus
+?lastuserate
+?lastvalue
+?lbstrike
+?leaderdialogonplayer_func
+?leadersound
+?leadersoundgroup
+?leaving
+?leaving_team
+?levelflag
+?loadoutprimary
+?loadoutsecondary
+?lootbasechance
+?lootidealtime
+?lootindices
+?lootmins
+?maxalpha
+?maxevents
+?maxkillstreaks
+?maxnamelength
+?maxperplayerexplosives
+?maxplayercount
+?maxprestige
+?mgturret1
+?mgturret2
+?minefield
+?minimapheight
+?minimaporigin
+?minimapplayer
+?missileremotelaunchhorz
+?missileremotelaunchtargetdist
+?missileremotelaunchvert
+?modelbase
+?moneyupdatetotal
+?movespeedscaler
+?multibomb
+?next
+?nodes
+?nontarget
+?notifyicon
+?notifyoverlay
+?notifytext
+?notifytext2
+?notifytitle
+?nousebar
+?nukesite
+?num_pipe_fx
+?numkills
+?objectivehintcapturehq
+?objectivehintdefendhq
+?objectivehintdestroyhq
+?objectivehintpreparehq
+?objidstart
+?observer
+?offhandclass
+?oldairdropcrates
+?oldheadicon
+?oldheadiconteam
+?oldradius
+?ondeadevent
+?onfirefx
+?onhalftime
+?onnormaldeath
+?ononeleftevent
+?onpickupfailed
+?onprecachegametype
+?onreset
+?onrespawndelay
+?onstartgametype
+?ontimelimit
+?onuseupdate
+?optionalnumber
+?otherbombzones
+?otherdata
+?overlayoffsety
+?painter_max
+?perkfuncs
+?persistentdatainfo
+?pipe_fx_array
+?pipebombs
+?planes
+?playedstartingmusic
+?playercardplayer
+?playerhealth_regularregendelay
+?playername
+?playertweaks
+?pos_angle
+?predictedspawnpoint
+?predictedspawnpointtime
+?prematchperiod
+?prematchperiodend
+?prev
+?primary_weapon_array
+?promode
+?putguninhand
+?radarviewtime
+?radial_button_current_group
+?radial_button_group
+?radial_button_group_info
+?radial_button_previous_group
+?radio_in_use
+?radioforcedtransmissionqueue
+?radioobject
+?radius_pos
+?recentkillcount
+?riotshieldmod
+?riotshieldxpbullets
+?roundenddelay
+?rs_angle
+?rules
+?safeorigin
+?safespawndangerdist
+?safespawns
+?saved_lastweapon
+?scavenger_altmode
+?scavenger_secondary
+?scorelimitoverride
+?script_accumulate
+?script_chance
+?script_char_group
+?script_char_index
+?script_damage
+?script_delay_max
+?script_delay_min
+?script_disconnectpaths
+?script_earthquake
+?script_ender
+?script_exploder_group
+?script_firefx
+?script_firefxdelay
+?script_firefxsound
+?script_firefxtimeout
+?script_flag_false
+?script_flag_true
+?script_fxcommand
+?script_fxstart
+?script_fxstop
+?script_gametype_ctf
+?script_gametype_dm
+?script_gametype_hq
+?script_gametype_koth
+?script_gametype_sd
+?script_gametype_tdm
+?script_painter_facade
+?script_painter_maxdist
+?script_painter_treeorient
+?script_parameters
+?script_prefab_exploder
+?script_repeat
+?script_savedata
+?script_sound
+?script_soundalias
+?script_team
+?script_threshold
+?sdbomb
+?sdbombmodel
+?secondfloor
+?selected_fx_option_index
+?selectinglocation
+?selfdeathicons
+?shader
+?showspawns
+?side_arm_array
+?slot
+?soda_slot
+?softlanding
+?softlandingtriggers
+?sp_stat_tracking_func
+?spamdelay
+?spawndata
+?spawndelay
+?spawnlogic_deaths
+?spawnlogic_spawnkills
+?spawnpointprediction
+?spawnpointwinner
+?spawnscore
+?specialty
+?standardmaxhealth
+?start_angle
+?startyaw
+?statprint
+?stingerlockstarttime
+?stingerstage
+?stingertargets
+?stingeruseentered
+?stockammo
+?stop_load
+?stow_offset_array
+?stuckenemyentity
+?sunfogbeginfadeangle
+?sunfogcolor
+?sunfogdir
+?sunfogenabled
+?sunfogendfadeangle
+?sunfogscale
+?tankcover
+?tankspawner
+?targeting_delay
+?teamtweaks
+?text2label
+?textglowcolor
+?textisstring
+?textlabel
+?threads
+?threwback
+?tickingobject
+?timepausestart
+?timerdisplay
+?timesincelastloot
+?titleisstring
+?titlelabel
+?titletext
+?tookweaponfrom
+?totalmoney
+?trig
+?trigger_flags
+?trigger_func
+?triggertype
+?trigorigin
+?turrets
+?tweakfile
+?uav_fx
+?uavblocktime
+?uavrig
+?usebartext
+?uselaststandparams
+?useteam
+?usingobj
+?validplayers
+?variantindex
+?variants
+?vel
+?view_paths
+?voice
+?wascooked
+?wasti
+?weaponelem
+?weapons
+?weapontweaks
+?worldicons
+?worlduseicons
+?xpscale
+?xpscaler
