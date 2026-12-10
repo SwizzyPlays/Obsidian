@@ -64,7 +64,6 @@ cp_onConnect()
     {
         level waittill("connected", player);
         player thread cp_onSpawn();
-        player thread cp_instantClass();   // does nothing until "Instant Class Change" is turned on in the Self Menu
     }
 }
 
@@ -158,59 +157,6 @@ cp_relay(name)
     }
 }
 
-// =====================================================================
-//  INSTANT CLASS CHANGE (always on, every player)
-// =====================================================================
-// Picking a class mid-life gives it straight away instead of "your class will change next spawn": when the class
-// the game has stored for you changes while you're alive, the game's own give-class function is run again with the
-// grace period forced for that one call (it loads the new weapons, then gives the class), then everything is put
-// back.
-cp_instantClass()
-{
-    self endon("disconnect");
-    level endon("game_ended");
-    if (isBot(self))
-        return;
-    last = self.pers["class"];
-    for (;;)
-    {
-        wait 0.05;
-        cur = self.pers["class"];
-        if (!isAlive(self) || self.sessionstate != "playing" || !isDefined(cur))
-        {
-            last = cur;
-            continue;
-        }
-        if (isDefined(last) && cur == last)
-            continue;
-        last = cur;
-        grace = false;
-        if (isDefined(level.ingraceperiod) && level.ingraceperiod)
-            grace = true;
-        combat = true;
-        if (isDefined(self.hasdonecombat) && !self.hasdonecombat)
-            combat = false;
-        if (grace && !combat)
-            continue;   // the game gives it already
-        // off unless turned on in the Self Menu: on the console the respawn below crashed once the round's own
-        // class-change time was over, so by default the new class comes with the next spawn, as in the stock game
-        if (!self cp_on("instclass"))
-            continue;
-        // Ghosts: the class menu has stored the new class in self.class / pers["class"]. It is given with the game's
-        // own "faux spawn" - what Search and Destroy, Infected and Extinction's revive do to re-equip a living
-        // player: every per-life thread is told to stop ("faux_spawn"), then spawnPlayer(true) spawns you again
-        // where you stand, in the same stance, with the new class. (Calling _class::giveLoadout directly in the
-        // middle of a life, as the game only does in the first seconds of a round, froze the console.)
-        wait 0.2;   // the class menu has closed by now
-        if (!isAlive(self) || self.sessionstate != "playing")
-            continue;
-        self.forcespawnorigin = self.origin;
-        self.forcespawnangles = self getPlayerAngles();
-        self notify("faux_spawn");
-        self.faux_spawn_stance = self getStance();
-        self thread maps\mp\gametypes\_playerlogic::spawnPlayer(true);
-    }
-}
 
 // =====================================================================
 //  MENU STRUCTURE
@@ -268,7 +214,6 @@ cp_buildMenus()
     self cp_addMode("self", "Instashoot", "insta", "Off;Snipers;All Guns;This Gun", ::cp_instashoot);
     self cp_addOpt ("self", "Always Canswap", ::cp_alwaysCan,   undefined, "canswap");
     self cp_addOpt ("self", "Fake Lunge",     ::cp_fakeLunge,   undefined, "lunge");
-    self cp_addOpt ("self", "Instant Class Change", ::cp_dummy, undefined, "instclass");
     self cp_addOpt ("self", "Auto Nac",       ::cp_autoNac,     undefined, "autonac");
     self cp_addMode("self", "Auto Nac Delay", "nacdelay", "0.9s;1.2s;1.6s;2.0s", ::cp_dummy);
     self cp_addSub ("self", "Killstreaks",    "streaks");
