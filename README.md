@@ -22,13 +22,9 @@ the Call of Duty series and Borderlands 2.
 - [Installing](#installing)
 - [Using it](#using-it)
 - [Custom pictures and camos](#custom-pictures-and-camos)
+- [cfg binds and macros](#cfg-binds-and-macros)
 - [Writing GSC mods](#writing-gsc-mods)
-- [Obsidian GSC Studio](#obsidian-gsc-studio)
 - [Troubleshooting](#troubleshooting)
-- [Building from source](#building-from-source)
-- [Repository layout](#repository-layout)
-- [Credits](#credits)
-- [License](#license)
 
 ---
 
@@ -69,8 +65,6 @@ Black Ops II is at the first stage only: the plugin accepts already-compiled scr
 `obsidian\gsc`; the menu and compiler come later.
 
 ### Pregame menu
-
-Drawn by the plugin on the main menu and in lobbies. It closes itself when a match starts.
 
 | Section | What it does |
 |---|---|
@@ -121,11 +115,6 @@ After step 3 a game folder looks like this:
 | GSC mod menu | Opens in a match, host only. The bind is shown on screen when you spawn. |
 | Picture debug list | Hold **LB + RB + Back** on any menu to list the pictures that screen draws. |
 
-While the pregame menu is open, the game does not see that controller's buttons.
-
-Changing class in a match gives you the new class straight away on every game; there is no option to turn
-on.
-
 ---
 
 ## Custom pictures and camos
@@ -175,6 +164,82 @@ Create an empty text file in `<game folder>\obsidian\` to turn a feature off. Gh
 | `iw6_pics_off.txt` | Custom pictures and camos |
 | `iw6_theme_off.txt` | The purple menu theme |
 | `iw6_pregame_off.txt` | The pregame menu |
+
+---
+
+## cfg binds and macros
+
+Obsidian brings PC-style config files to the console. One file, `<game folder>\obsidian\buttons_default.cfg`,
+holds your button binds, your macros and any settings you want applied with them.
+
+The Xbox 360 builds of these games only let a button be bound to a short list of built-in actions, and they
+have no `vstr` command, so a line like `bind DPAD_DOWN "vstr myshot"` is normally thrown away. Obsidian keeps
+the full text of every bind and plays it back itself when you press the button.
+
+### Loading the cfg
+
+| How | Details |
+|---|---|
+| GSC mod menu | **Binds → Load Binds Config**. It stays on for the following matches and is loaded again each round. |
+| Button combo | **L3 + R3 + Right Trigger**. Works without the mod menu, so you don't have to be host. |
+
+Loading the file again replaces the binds from the last load, so you can edit the cfg, copy it over and
+reload without restarting the game.
+
+### What a cfg can contain
+
+```
+// a normal bind
+bind BUTTON_Y "weapnext"
+
+// a bind that runs a macro and still does its normal job
+bind DPAD_DOWN "vstr myshot;+actionslot 2"
+
+// a macro: commands separated by ; and played in order
+set myshot "+attack;-attack;wait 10;+usereload;-usereload;wait 38;weapnext"
+
+// a setting
+cl_yawspeed 850
+```
+
+| Command | What it does |
+|---|---|
+| `bind <button> "<commands>"` | Runs the commands when the button is pressed. |
+| `set <name> "<commands>"` | Stores a macro under a name. |
+| `vstr <name>` | Runs the macro stored under that name. Macros can call other macros. |
+| `wait N` | Waits N frames before the next command (`wait` alone is one frame). |
+| `+attack`, `-attack`, `+usereload`, `+speed_throw`, `+frag`, `+smoke`, `+gostand`, `+melee`, `weapnext` ... | Press (`+`) or release (`-`) the game's own actions, exactly like the real buttons. |
+| `+left`, `+right`, `+lookup`, `+lookdown` | Turn and look. Speed comes from `cl_yawspeed` and `cl_pitchspeed`. |
+| `+forward`, `+back`, `+moveleft`, `+moveright` | Move. |
+| `+reload`, `+activate`, `+sprint`, `+prone`, `weapprev`, `goprone`, `gocrouch`, `togglecrouch` | PC command names, mapped to the console's equivalent. |
+| `+rshldr`, `+lstick`, `+dpad_right` ... | Press that controller button. |
+| `+name` (where `set +name "..."` exists) | Runs that text, like an alias. |
+| Anything else (`cl_yawspeed 1000`, `set ...`, a dvar and a value) | Passed to the game's console. |
+
+Button names: `BUTTON_A`, `BUTTON_B`, `BUTTON_X`, `BUTTON_Y`, `BUTTON_LSHLDR`, `BUTTON_RSHLDR`,
+`BUTTON_LTRIG`, `BUTTON_RTRIG`, `BUTTON_LSTICK`, `BUTTON_RSTICK`, `BUTTON_START`, `DPAD_UP`, `DPAD_DOWN`,
+`DPAD_LEFT`, `DPAD_RIGHT`.
+
+### Tips
+
+- **Waits are frames, not milliseconds.** A macro's timing depends on the frame rate, so set `com_maxfps` at
+  the top of the cfg and tune your waits at that rate.
+- **Release what you press.** Every `+action` needs its `-action`, or the button stays held. A reset macro
+  (`set reset "-attack;-usereload;-speed_throw;-right"`) at the start of a long macro clears anything left
+  over from a run that was cut off.
+- **Keep your default layout at the top** of the file (`bind BUTTON_A "+gostand"` and so on), so loading the
+  cfg always leaves every button working.
+- The release includes a ready-made `buttons_default.cfg` for each game that supports it. Use it as a
+  starting point.
+
+### Which games
+
+| Game | cfg binds |
+|---|---|
+| Modern Warfare 2, Modern Warfare 3, Ghosts, Advanced Warfare | Full system as described above |
+| World at War, Black Ops | `buttons_default.cfg` in the game's `obsidian` folder |
+| Borderlands 2 | Its own cfg for the trainer (`buttons_default.cfg`) |
+| Call of Duty 4, Black Ops II | Not yet |
 
 ---
 
