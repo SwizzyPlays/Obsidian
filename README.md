@@ -57,7 +57,7 @@ the plugin never touches a build it doesn't know.
 | Custom main menu background | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – |
 | Custom loading screen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – |
 | Custom mod menu background | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Custom weapon camos | – | 1 at a time | 8 | 11 | 11 | ✓ | – |
+| Custom weapon camos | – | 1 at a time | ✓ | ✓ | ✓ | ✓ | – |
 | Instant class change | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 Borderlands 2 has its own in-game trainer with cfg support (`resources\bl2\buttons_default.cfg`).
