@@ -1,9 +1,7 @@
 # Obsidian
 
-**One plugin, nine games.** Obsidian is a plugin for RGH / JTAG Xbox 360 consoles that adds mod support to
-the Call of Duty series and Borderlands 2. It loads with the console, works out which game you started, and
-switches on the right features for it. Everything a game needs lives in one `obsidian` folder inside that
-game's folder, laid out the same way for every game.
+Obsidian is a plugin for RGH / JTAG Xbox 360 consoles that adds mod support to
+the Call of Duty series and Borderlands 2. 
 
 - GSC mod loading, with Obsidian's own script compiler on the games that shipped without one
 - A ready-made GSC mod menu for every supported Call of Duty
@@ -11,7 +9,6 @@ game's folder, laid out the same way for every game.
 - Custom menu backgrounds, loading screens and weapon camos from your own `.dds` pictures
 - A purple front-end theme
 - cfg button binds and macros
-- **Obsidian GSC Studio**, a Windows editor that checks, compiles and sends your scripts to the console
 
 > Made for private matches, system link and offline play. Don't use it to ruin other people's games.
 
