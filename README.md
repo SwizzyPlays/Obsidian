@@ -216,40 +216,5 @@ When reporting a problem, attach `obsidian_log.txt` and name the game and title 
 
 ---
 
-## Building from source
-
-Visual Studio 2010 with the Xbox 360 SDK.
-
-1. Open `obsidian.sln`.
-2. Build **Release | Xbox 360**.
-3. The plugin is written to `build\Release\bin\Obsidian.xex`.
-
-GSC Studio is built separately with `tools\gsc_compiler\build.sh` (zig, or any MinGW with the same file
-list). It has to be a 32-bit build to load the SDK's `xbdm.dll`.
-
-## Repository layout
-
-```
-src\                    the plugin
-  game\<game>\mp\       one folder per game (iw3 COD4, t4 WaW, iw4 MW2, t5 BO1, iw5 MW3,
-                        iw6 Ghosts, s1 AW, t6 BO2, bl2 Borderlands 2)
-resources\<game>\       what goes on the console for each game (the obsidian folder)
-tools\gsc_compiler\     Obsidian GSC Studio
-docs\                   research notes for each game
-```
-
-`resources\LAYOUT.md` describes the per-game layout in detail.
-
----
-
-## Credits
-
-- Built on top of [CoD Xe](https://github.com/Lierrmm/codxe) by Michael Oliver (MIT License, see `LICENSE`).
-- Developed with help from [Claude](https://claude.com), Anthropic's AI model.
-
-## License
-
-MIT. See `LICENSE`.
-
 Obsidian is not affiliated with or endorsed by Activision, Infinity Ward, Treyarch, Sledgehammer Games,
 Gearbox Software or Microsoft. All game names are trademarks of their owners. No game files are included.
