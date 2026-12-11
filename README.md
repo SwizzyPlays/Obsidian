@@ -206,9 +206,9 @@ Button names: `BUTTON_A`, `BUTTON_B`, `BUTTON_X`, `BUTTON_Y`, `BUTTON_LSHLDR`, `
 
 | Game | cfg binds |
 |---|---|
-| Modern Warfare 2, Modern Warfare 3, Ghosts, Advanced Warfare, World at War, Black Ops | Full system as described above |
+| Call of Duty 4, Modern Warfare 2, Modern Warfare 3, Ghosts, Advanced Warfare, World at War, Black Ops | Full system as described above |
 | Borderlands 2 | Its own cfg for the trainer (`buttons_default.cfg`) |
-| Call of Duty 4, Black Ops II | Not yet |
+| Black Ops II | Not yet |
 
 ---
 
