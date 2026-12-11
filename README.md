@@ -221,7 +221,7 @@ The included menu is `maps\mp\gametypes\obsidian.gsc`; its colours and title are
 | Game | How scripts are compiled |
 |---|---|
 | COD4, World at War, Black Ops | The game compiles raw `.gsc` itself when a match loads. |
-| Modern Warfare 2 | The plugin compiles your scripts on the multiplayer main menu into `compiled.cpk`, or GSC Studio does it on the PC. |
+| Modern Warfare 2 | The plugin compiles your scripts on the multiplayer main menu into `compiled.cpk` |
 | Modern Warfare 3, Ghosts, Advanced Warfare | The plugin compiles raw `.gsc` when the game starts. The game's name list (`iw5_tokens.txt`, `iw6_tokens.txt`, `s1_tokens.txt`) must be in `obsidian\gsc`. |
 | Black Ops II | Already-compiled scripts only, for now. |
 
