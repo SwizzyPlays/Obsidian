@@ -1,48 +1,21 @@
-// =====================================================================
-//  Obsidian  -  Modern Warfare 3 (Xbox 360, TU24) trickshot menu
-//  Same menu as the MW2 / Black Ops 1 ones, rebuilt for MW3. Raw GSC: Obsidian.xex compiles it on the
-//  console when the game loads the script (obsidian\mods\obsidian\maps\mp\gametypes). Host only.
-//
-//  OPEN        : Aim (LT) + Dpad Down
-//  SCROLL      : Dpad Up / Dpad Down
-//  SELECT      : X (Use)
-//  BACK/CLOSE  : Melee (RS)
-//
-//  Binds (turn them on in the Binds menu):
-//    Drop canswap         : Crouch + Dpad Down
-//    Refill ammo          : Crouch + Melee
-//    Nac                  : Dpad Left while standing
-//    Velocity bind        : pick the button in the Velocity Menu (Off / Dpad / LB / RB)
-//    Auto Nac (Self menu) : nacs to your other gun after every shot (delay picked in "Auto Nac Delay")
-//
-//  MW3's stock scripts are compiled with numbered names, so this file does NOT #include any of them:
-//  it only uses engine builtins, its own HUD helpers, and explicit maps\mp\...::function() calls whose
-//  names are in obsidian\gsc\iw5_tokens.txt. (Not in this version, they need plugin natives: bot
-//  renaming, low gravity, no fall damage, elevators, bounces, wallbang.)
-// =====================================================================
-
-// called from codescripts\struct.gsc (InitStructs) when a match is being set up
 cp_init()
 {
     precacheShader("white");
 
     level.cp_title      = "^6Obsidian";
-    level.cp_purple     = (0.56, 0.22, 0.92);   // title bar / scroll bar
-    level.cp_purpleDark = (0.10, 0.03, 0.18);   // background
-    level.cp_onColor    = (0.92, 0.62, 1.00);   // text of options that are ON
+    level.cp_purple     = (0.56, 0.22, 0.92);
+    level.cp_purpleDark = (0.10, 0.03, 0.18);
+    level.cp_onColor    = (0.92, 0.62, 1.00);
 
-    // Menu background picture: Obsidian.xex swaps this shader's texture for
-    // obsidian\images\obsidian_modmenu_bg.dds (keep it small - a match has very little memory free).
-    // "" = plain purple background.
     level.cp_bgImage = "hud_javelin_bg";
     precacheShader(level.cp_bgImage);
     level.cp_freezeBots = false;
-    // bots stand still and don't shoot (these are the game's own bot settings)
+
     setDvar("testClients_doMove", 0);
     setDvar("testClients_doAttack", 0);
     setDvar("testClients_doReload", 0);
     setDvar("testClients_doCrouch", 0);
-    level.cp_maxVisible = 9;   // option lines drawn at once - the list scrolls
+    level.cp_maxVisible = 9;
 
     level thread cp_onConnect();
 }
@@ -53,7 +26,7 @@ cp_onConnect()
     {
         level waittill("connected", player);
         player thread cp_onSpawn();
-        player thread cp_instantClass();   // always on, not in the menu
+        player thread cp_instantClass();
     }
 }
 
@@ -66,8 +39,8 @@ cp_onSpawn()
 
         if (isDefined(self.pers["isBot"]))
         {
-            self cp_botRank();   // random level + prestige (picked once per bot)
-            self thread cp_autoBotName();   // names back every round (enemy bots get one automatically)
+            self cp_botRank();
+            self thread cp_autoBotName();
             if (isDefined(level.cp_botSpot))
                 self setOrigin(level.cp_botSpot);
             if (level.cp_freezeBots)
@@ -84,29 +57,24 @@ cp_onSpawn()
             self.cp_open    = false;
             self cp_setupButtons();
             self cp_buildMenus();
-            self thread cp_restoreOptions();   // turns back on what was on last round / match
+            self thread cp_restoreOptions();
             if (getDvarFloat("bg_fallDamageMinHeight") > 9000)
-                self.cp_tog["nofall"] = true;   // still on from an earlier match
+                self.cp_tog["nofall"] = true;
             self thread cp_menuLoop();
             self thread cp_bindLoop();
-            self thread cp_velCfgWatch();   // "+velocity" binds in buttons_default.cfg
+            self thread cp_velCfgWatch();
             self iPrintln(level.cp_title + " ^7loaded");
             self iPrintln("[{+speed_throw}] + [{+actionslot 2}] to open");
         }
 
-        self cp_applyQueuedStats();   // anything picked in the R3+L3 pregame menu's Stats & Unlocks
+        self cp_applyQueuedStats();
 
         if (self cp_on("god"))
             self thread cp_god();
-        self.cp_tog["ufo"] = false;   // UFO always resets on death
+        self.cp_tog["ufo"] = false;
     }
 }
 
-// =====================================================================
-//  BUTTONS
-//  MW2/MW3 has no actionSlot...ButtonPressed(), so every button we use is turned into a "cp_btn" notify
-//  (with the button's name) by notifyOnPlayerCommand.
-// =====================================================================
 cp_setupButtons()
 {
     self cp_watchButton("up",    "+actionslot 1");
@@ -142,12 +110,6 @@ cp_relay(name)
     }
 }
 
-// =====================================================================
-//  INSTANT CLASS CHANGE (always on, every player)
-// =====================================================================
-// Picking a class mid-life gives it straight away instead of "your class will change next spawn". The game's own
-// class handler (level.class) is run again with the grace period forced for that one call - the same thing it does
-// at the start of a match - then everything is put back.
 cp_instantClass()
 {
     self endon("disconnect");
@@ -158,7 +120,7 @@ cp_instantClass()
             continue;
         if (!isDefined(level.class))
             continue;
-        wait 0.05;   // the game's own handler has taken the pick by now
+        wait 0.05;
         if (!isAlive(self) || self.sessionstate != "playing")
             continue;
         if (isDefined(game["state"]) && game["state"] == "postgame")
@@ -170,8 +132,8 @@ cp_instantClass()
         if (isDefined(self.hasDoneCombat) && !self.hasDoneCombat)
             combat = false;
         if (grace && !combat)
-            continue;   // the game gave it already
-        self.pers["class"] = undefined;   // so the handler doesn't skip it as "already picked"
+            continue;
+        self.pers["class"] = undefined;
         level.inGracePeriod = true;
         self.hasDoneCombat = false;
         self [[level.class]](response);
@@ -180,9 +142,6 @@ cp_instantClass()
     }
 }
 
-// =====================================================================
-//  MENU STRUCTURE
-// =====================================================================
 cp_buildMenus()
 {
     self.cp_menu   = [];
@@ -199,7 +158,6 @@ cp_buildMenus()
     self.cp_mode["nacdelay"] = 0;
     self.cp_mode["velbind"] = 0;
 
-    // options you turned on stay on through the rounds of round-based modes (S&D ...): saved in self.pers
     if (isDefined(self.pers["cp_tog"]))
     {
         keys = getArrayKeys(self.pers["cp_tog"]);
@@ -212,11 +170,10 @@ cp_buildMenus()
         for (i = 0; i < keys.size; i++)
             self.cp_mode[keys[i]] = self.pers["cp_mode"][keys[i]];
     }
-    self.cp_tog["ufo"] = false;   // UFO always starts off
+    self.cp_tog["ufo"] = false;
     if (getDvar("cp_cfgOn") == "1")
-        self.cp_tog["cfg"] = true;   // binds config was on in an earlier match
+        self.cp_tog["cfg"] = true;
 
-    // ---- main ----
     self cp_addMenu("main", level.cp_title, undefined);
     self cp_addSub ("main", "Self Menu",      "self");
     self cp_addSub ("main", "Trickshot Menu", "trick");
@@ -229,7 +186,6 @@ cp_buildMenus()
     self cp_addSub ("main", "Stats",          "stats");
     self cp_addSub ("main", "Controls",       "controls");
 
-    // ---- self ----
     self cp_addMenu("self", "Self Menu", "main");
     self cp_addOpt ("self", "Drop Canswap",   ::cp_dropCanswap, undefined, undefined);
     self cp_addMode("self", "Instashoot", "insta", "Off;Snipers;All Guns;This Gun", ::cp_instashoot);
@@ -239,7 +195,6 @@ cp_buildMenus()
     self cp_addMode("self", "Auto Nac Delay", "nacdelay", "0.9s;1.2s;1.6s;2.0s", ::cp_dummy);
     self cp_addSub ("self", "Killstreaks",    "streaks");
 
-    // MW3 killstreaks (names from the game's killstreak table).
     self cp_addMenu("streaks", "Killstreaks 1/3", "self");
     self cp_addOpt ("streaks", "UAV",                ::cp_giveStreak, "uav",                 undefined);
     self cp_addOpt ("streaks", "Care Package",       ::cp_giveStreak, "airdrop_assault",     undefined);
@@ -268,21 +223,17 @@ cp_buildMenus()
     self cp_addOpt ("streaks3", "EMP",               ::cp_giveStreak, "emp",                 undefined);
     self cp_addOpt ("streaks3", "M.O.A.B.",          ::cp_giveStreak, "nuke",                undefined);
 
-    // ---- camos ----
-    // MW3 camo numbers (the _camoNN part of the weapon name): 0 None .. 13 Winter
     self cp_addMenu("camos", "Camos", "weap");
     names = strTok("None;Classic;Snow;Multicam;Digital Urban;Hex;Choco;Snake;Blue;Red;Autumn;Gold;Marine;Winter", ";");
     for (i = 0; i < names.size; i++)
         self cp_addOpt("camos", names[i], ::cp_setCamo, i, undefined);
 
-    // ---- trickshot ----
     self cp_addMenu("trick", "Trickshot Menu", "main");
     self cp_addOpt ("trick", "UFO Mode",              ::cp_ufo,      undefined, "ufo");
     self cp_addOpt ("trick", "God Mode",              ::cp_god,      undefined, "god");
     self cp_addOpt ("trick", "Infinite Ammo",         ::cp_infAmmo,  undefined, "ammo");
     self cp_addOpt ("trick", "Refill Ammo",           ::cp_refill,   undefined, undefined);
 
-    // ---- weapons ----
     self cp_addMenu("weap", "Weapons Menu", "main");
     self cp_addSub ("weap", "Snipers",         "snipers");
     self cp_addSub ("weap", "Pistols",         "pistols");
@@ -316,7 +267,6 @@ cp_buildMenus()
     self cp_addOpt ("cans", "Drop XM25",           ::cp_dropGun,     "xm25_mp",         undefined);
     self cp_addOpt ("cans", "Drop Riot Shield",    ::cp_dropGun,     "riotshield_mp",   undefined);
 
-    // ---- velocity (laid out like WhiteNoise's: X / Y / Z editors, bind, play, track, x2, /2) ----
     self cp_addMenu("velocity", "Velocity Menu", "main");
     self cp_addSub ("velocity", "Velocity X", "velx");
     self cp_addSub ("velocity", "Velocity Y", "vely");
@@ -346,7 +296,6 @@ cp_buildMenus()
         self cp_addOpt(id, "Reset " + label, ::cp_velEdit, axes[a] + ",0", undefined);
     }
 
-    // ---- binds ----
     self cp_addMenu("binds", "Binds Menu", "main");
     self cp_addOpt ("binds", "Load Binds Config",          ::cp_loadCfg, undefined, "cfg");
     self cp_addOpt ("binds", "Canswap Bind",               ::cp_dummy,  undefined, "canbind");
@@ -355,7 +304,6 @@ cp_buildMenus()
     self cp_addOpt ("binds", "Set Nac Weapon 2 (current)", ::cp_setNac, 2,         undefined);
     self cp_addOpt ("binds", "Nac Bind",                   ::cp_dummy,  undefined, "nacbind");
 
-    // ---- bots ----
     self cp_addMenu("bots", "Bots Menu", "main");
     self cp_addOpt ("bots", "Spawn Enemy Bot",    ::cp_spawnBot,   "enemy",    undefined);
     self cp_addOpt ("bots", "Spawn Friendly Bot", ::cp_spawnBot,   "friendly", undefined);
@@ -366,12 +314,10 @@ cp_buildMenus()
     self cp_addOpt ("bots", "Bots To Me",         ::cp_botsTo,     "me",       undefined);
     self cp_addOpt ("bots", "Kick Bots",          ::cp_kickBots,   undefined,  undefined);
 
-    // ---- host ----
     self cp_addMenu("host", "Host Options", "main");
     self cp_addOpt ("host", "Broken Barriers",  ::cp_barriers,  undefined, "barriers");
     self cp_addSub ("host", "Change Map", "maps");
 
-    // ---- map changer (the private match goes back to the lobby with the new map picked - press Start) ----
     self cp_addMenu("maps", "Change Map", "host");
     mapIds = strTok("mp_alpha;mp_bootleg;mp_bravo;mp_carbon;mp_dome;mp_exchange;mp_hardhat;mp_interchange;mp_lambeth;mp_mogadishu;mp_paris;mp_plaza2;mp_radar;mp_seatown;mp_underground;mp_village", ";");
     mapNames = strTok("Lockdown;Bootleg;Mission;Carbon;Dome;Downturn;Hardhat;Interchange;Fallen;Bakaara;Resistance;Arkaden;Outpost;Seatown;Underground;Village", ";");
@@ -381,13 +327,11 @@ cp_buildMenus()
     self cp_addSub ("host", "Add Time To Clock", "addtime");
     self cp_addSub ("host", "Remove Time From Clock", "rmtime");
 
-    // ---- add time to the clock (raises the game mode's time limit; the HUD clock updates within a second) ----
     self cp_addMenu("addtime", "Add Time To Clock", "host");
     self cp_addOpt ("addtime", "+1 Minute",   ::cp_addTime, 1,  undefined);
     self cp_addOpt ("addtime", "+5 Minutes",  ::cp_addTime, 5,  undefined);
     self cp_addOpt ("addtime", "+10 Minutes", ::cp_addTime, 10, undefined);
 
-    // ---- remove time from the clock (lowers the time limit; never below the time already played + 30 seconds) ----
     self cp_addMenu("rmtime", "Remove Time From Clock", "host");
     self cp_addOpt ("rmtime", "-1 Minute",   ::cp_removeTime, 1,  undefined);
     self cp_addOpt ("rmtime", "-5 Minutes",  ::cp_removeTime, 5,  undefined);
@@ -397,14 +341,12 @@ cp_buildMenus()
     self cp_addOpt ("host", "Timescale 1.0",    ::cp_timescale, 1,         undefined);
     self cp_addOpt ("host", "No Fall Damage",   ::cp_noFall,    undefined, "nofall");
 
-    // ---- stats (written to your profile; finish the match normally so they save) ----
     self cp_addMenu("stats", "Stats", "main");
     self cp_addOpt ("stats", "Level 80",     ::cp_level80,  undefined, undefined);
     self cp_addOpt ("stats", "Unlock All",   ::cp_unlockAll, undefined, undefined);
     for (p = 0; p <= 20; p++)
         self cp_addOpt("stats", "Prestige " + p, ::cp_prestige, p, undefined);
 
-    // ---- controls (info only) ----
     self cp_addMenu("controls", "Controls", "main");
     self cp_addOpt ("controls", "Open - [{+speed_throw}] + [{+actionslot 2}]", ::cp_dummy, undefined, undefined);
     self cp_addOpt ("controls", "Scroll - [{+actionslot 1}] / [{+actionslot 2}]", ::cp_dummy, undefined, undefined);
@@ -437,7 +379,6 @@ cp_addOpt(id, label, func, arg, tog)
     m.opts[m.opts.size] = o;
 }
 
-// Option that cycles through modes each time you press select (e.g. Off / Always / While Firing)
 cp_addMode(id, label, key, modes, func)
 {
     o = spawnStruct();
@@ -467,11 +408,8 @@ cp_on(key)
     return (isDefined(self.cp_tog[key]) && self.cp_tog[key]);
 }
 
-cp_dummy(arg) {}   // bind options only flip their toggle; cp_bindLoop reads it
+cp_dummy(arg) {}
 
-// =====================================================================
-//  INPUT LOOP (button notifies from cp_setupButtons)
-// =====================================================================
 cp_menuLoop()
 {
     self endon("disconnect");
@@ -484,7 +422,7 @@ cp_menuLoop()
             if (btn == "down" && isAlive(self) && self adsButtonPressed())
             {
                 self cp_openMenu(self.cp_cur);
-                self cp_clearNightvision();   // dpad up = scroll, not night vision, while the menu is open
+                self cp_clearNightvision();
             }
             continue;
         }
@@ -557,15 +495,12 @@ cp_select()
         self thread [[o.func]]();
 }
 
-// Saves the menu's on / off options and modes in self.pers, which the game keeps through every round of a match.
 cp_saveOptions()
 {
     self.pers["cp_tog"]  = self.cp_tog;
     self.pers["cp_mode"] = self.cp_mode;
 }
 
-// After a new round (or match) starts: runs every option that is on again, so its effect comes back. Quiet for a
-// few seconds, so the options don't each print a message.
 cp_restoreOptions()
 {
     self endon("disconnect");
@@ -598,9 +533,6 @@ cp_restoreOptions()
     self.cp_quiet = undefined;
 }
 
-// Binds config: Obsidian.xex runs obsidian\buttons_default.cfg (your trickshot binds) through the console. It
-// stays on for the next matches (dvar cp_cfgOn) and is loaded again each round. Turning it off doesn't undo binds
-// already loaded - they stay until you change your button layout or restart the game.
 cp_loadCfg()
 {
     self endon("disconnect");
@@ -632,12 +564,8 @@ cp_onOffStr(b)
     return "^1OFF";
 }
 
-// =====================================================================
-//  HUD - purple theme. Text is only set when a menu opens (no overflow).
-// =====================================================================
 cp_openMenu(id)
 {
-    // the players list is rebuilt every time it opens (people join and leave)
     if (id == "player" && !isDefined(self.cp_target))
         id = "players";
     if (id == "players")
@@ -649,8 +577,8 @@ cp_openMenu(id)
 
     m   = self.cp_menu[id];
     n   = m.opts.size;
-    x   = -250;          // distance in from the right edge
-    top = -150;          // menu top, relative to screen middle
+    x   = -250;
+    top = -150;
     row = 18;
     w   = 235;
 
@@ -664,7 +592,6 @@ cp_openMenu(id)
     hasImage = (level.cp_bgImage != "");
     if (hasImage)
     {
-        // picture at the back, light purple wash over it so the text stays readable
         self.cp_hud["image"] = self cp_rectShader(x, top, w, h, (1, 1, 1), 1, 1, level.cp_bgImage);
         self.cp_hud["bg"]    = self cp_rect(x, top, w, h, level.cp_purpleDark, 0.35, 2);
     }
@@ -685,7 +612,6 @@ cp_openMenu(id)
         self cp_colorLine(top0 + i);
     }
     self cp_moveScroll();
-
 }
 
 cp_closeMenu()
@@ -695,7 +621,6 @@ cp_closeMenu()
     self cp_restoreNightvision();
 }
 
-// ---- dpad up is night vision on MW2/MW3: switched off while the menu is open ----
 cp_clearNightvision()
 {
     self setActionSlot(1, "");
@@ -730,7 +655,6 @@ cp_destroyHud()
     self.cp_lines = undefined;
 }
 
-// keeps the cursor inside the visible window of lines
 cp_fitWindow()
 {
     c   = self.cp_cursor[self.cp_cur];
@@ -745,7 +669,6 @@ cp_fitWindow()
     return changed;
 }
 
-// re-labels the visible lines after the window moved (labels are fixed strings - no overflow)
 cp_refreshLines()
 {
     if (!isDefined(self.cp_lines)) return;
@@ -767,7 +690,6 @@ cp_moveScroll()
     self.cp_hud["scroll"].y = 240 + y;
 }
 
-// i = option index in the menu; only recolours it if it's in the visible window
 cp_colorLine(i)
 {
     line = i - self.cp_winTop[self.cp_cur];
@@ -779,7 +701,6 @@ cp_colorLine(i)
         self.cp_lines[line].color = (1, 1, 1);
 }
 
-// x / y are relative to the middle of the screen's right edge (640x480 virtual screen), like the other games' menus
 cp_text(text, scale, x, y, sort, color)
 {
     e = newClientHudElem(self);
@@ -827,9 +748,6 @@ cp_rect(x, y, w, h, color, alpha, sort)
     return e;
 }
 
-// =====================================================================
-//  BINDS
-// =====================================================================
 cp_bindLoop()
 {
     self endon("disconnect");
@@ -862,8 +780,6 @@ cp_setNac(which)
     self iPrintln("Nac weapon " + which + ": ^6" + w);
 }
 
-// Which gun a nac goes to: your two nac weapons if you set them,
-// otherwise your other primary.
 cp_nacTarget(cur)
 {
     if (isDefined(self.cp_nac1) && isDefined(self.cp_nac2))
@@ -878,8 +794,6 @@ cp_nacTarget(cur)
     return undefined;
 }
 
-// Swap without the pull-out animation: remove the current gun while
-// switching, then give it back with the same ammo.
 cp_doNac()
 {
     cur = self getCurrentWeapon();
@@ -901,11 +815,8 @@ cp_doNac()
     self setWeaponAmmoStock(cur, stock);
 }
 
-// Auto Nac: every time you shoot a non-sniper, you nac to your other gun once the shot animation has played.
-// Seconds between the shot and the nac.
 cp_autoNacDelay()
 {
-    // picked with "Auto Nac Delay" in the Self Menu - long enough for the shot / rechamber animation to play
     switch (self.cp_mode["nacdelay"])
     {
         case 1: return 1.2;
@@ -925,21 +836,14 @@ cp_autoNac()
     {
         self waittill("weapon_fired");
         if (self.cp_open) continue;
-        if (cp_isSniper(self getCurrentWeapon())) continue;   // snipers are left alone
-        wait self cp_autoNacDelay();   // let the shot go out first
+        if (cp_isSniper(self getCurrentWeapon())) continue;
+        wait self cp_autoNacDelay();
         if (isAlive(self) && !self.cp_open)
             self cp_doNac();
-        wait 0.3;                       // don't double-nac on one shot
+        wait 0.3;
     }
 }
 
-// =====================================================================
-//  SELF MENU
-// =====================================================================
-
-// Re-gives a weapon in place so it skips/replays its raise animation.
-// camo (optional): 0 None .. 13 - on MW3 the camo is the _camoNN part of the weapon's name, so the gun is
-// swapped for the same gun with that camo.
 cp_regive(w, camo, spawnWeap)
 {
     clip  = self getWeaponAmmoClip(w);
@@ -957,7 +861,6 @@ cp_regive(w, camo, spawnWeap)
         self switchToWeapon(nw);
 }
 
-// weapon name without its _camoNN part
 cp_baseName(w)
 {
     at = -1;
@@ -972,19 +875,13 @@ cp_baseName(w)
 cp_camoName(w, camo)
 {
     if (!isSubStr(w, "iw5_"))
-        return w;                 // launchers etc. have no camos
+        return w;
     base = cp_baseName(w);
     if (camo <= 0) return base;
     if (camo < 10) return base + "_camo0" + camo;
     return base + "_camo" + camo;
 }
 
-// Instashoot: skips the pull-out animation when you swap, so the gun is ready to shoot
-// the moment it's in your hands (every time you change weapon, that weapon is set as your spawn weapon).
-// Which swaps it applies to:
-//   Snipers  = swapping to any sniper
-//   All Guns = every swap (not grenades / equipment)
-//   This Gun = only the gun you were holding when you picked this option
 cp_instashoot()
 {
     self notify("cp_insta_off");
@@ -1003,7 +900,7 @@ cp_instashoot()
         if (!isDefined(w) || w == "none") continue;
         if (!self cp_instaApplies(w)) continue;
 
-        self setSpawnWeapon(w);   // the gun you swapped to becomes the "spawn weapon" = no raise animation
+        self setSpawnWeapon(w);
     }
 }
 
@@ -1019,8 +916,6 @@ cp_instaApplies(w)
     return false;
 }
 
-// Fake knife lunge: pressing melee throws you forward the way a knife lunge at an enemy does (in the direction
-// you're looking, keeping your up / down speed, so it works in the air too) - no enemy needed.
 cp_fakeLunge()
 {
     self notify("cp_lunge_off");
@@ -1034,7 +929,7 @@ cp_fakeLunge()
             continue;
         angles = self getPlayerAngles();
         dir = anglesToForward((0, angles[1], 0));
-        for (i = 0; i < 3; i++)   // a short push over a few frames, like the real lunge
+        for (i = 0; i < 3; i++)
         {
             up = self getVelocity();
             self setVelocity((dir[0] * 700, dir[1] * 700, up[2]));
@@ -1045,7 +940,6 @@ cp_fakeLunge()
     }
 }
 
-// true when this player is on the other team from the host (everyone counts in free-for-all)
 cp_isHostEnemy()
 {
     if (isDefined(level.teamBased) && !level.teamBased)
@@ -1062,8 +956,6 @@ cp_isHostEnemy()
     return false;
 }
 
-// Every round (S&D etc.) the game puts the bots' real names back: bots on the host's enemy team get a name from
-// the list automatically, and any bot that was renamed gets its name back, a moment after it spawns.
 cp_autoBotName()
 {
     self endon("disconnect");
@@ -1079,7 +971,6 @@ cp_autoBotName()
     addTestClient();
 }
 
-// Always canswap: every swap plays the "picked up" animation.
 cp_alwaysCan()
 {
     self notify("cp_can_off");
@@ -1095,9 +986,6 @@ cp_alwaysCan()
     }
 }
 
-// Puts camo number `camo` (0 None .. 13 Winter) on the gun you're holding. On MW3 the camo is part of the
-// weapon's name, so the gun is swapped for the same gun with that camo. Guns that have no camos (pistols,
-// launchers, ...) don't exist under the new name: the swap is checked and the gun you had comes back.
 cp_setCamo(camo)
 {
     w = self getCurrentWeapon();
@@ -1116,12 +1004,10 @@ cp_setCamo(camo)
     clip  = self getWeaponAmmoClip(w);
     stock = self getWeaponAmmoStock(w);
     self takeWeapon(w);
-    // 2nd argument -1 = "take the camo from the weapon's name" (that's what the game's own scripts pass);
-    // 0 there means "no camo" and wins over the name
+
     self giveWeapon(nw, -1, isSubStr(nw, "akimbo"));
     if (!self hasWeapon(nw))
     {
-        // no such weapon: this gun has no camos
         self giveWeapon(w, -1, isSubStr(w, "akimbo"));
         nw = w;
         self iPrintln("^1This weapon has no camos");
@@ -1143,10 +1029,6 @@ cp_giveStreak(name)
     self iPrintln("Killstreak: ^6" + name + " ^7- use it from your d-pad");
 }
 
-// =====================================================================
-//  TRICKSHOT
-// =====================================================================
-// MW2/MW3 has no enableInvulnerability: health is kept topped up instead
 cp_god()
 {
     self notify("cp_god_off");
@@ -1212,7 +1094,7 @@ cp_ufo()
     self endon("disconnect");
     self endon("death");
     self.cp_ufoEnt = spawn("script_origin", self.origin);
-    self playerLinkTo(self.cp_ufoEnt);   // MW2/MW3 links players with playerLinkTo (linkTo is for other entities)
+    self playerLinkTo(self.cp_ufoEnt);
     self iPrintln("UFO: hold [{+attack}] to fly where you look");
     for (;;)
     {
@@ -1228,11 +1110,6 @@ cp_crosshairPos()
     return bulletTrace(eye, eye + anglesToForward(self getPlayerAngles()) * 1000000, false, self)["position"];
 }
 
-// =====================================================================
-//  VELOCITY
-//  Saved velocity = X / Y / Z speed (world directions), kept in self.pers so it
-//  survives deaths. Play Velocity launches you with it via setVelocity.
-// =====================================================================
 cp_vel()
 {
     if (!isDefined(self.pers["cp_vel"]))
@@ -1246,7 +1123,6 @@ cp_velPrint()
     self iPrintln("Velocity  X ^6" + int(v[0]) + "^7  Y ^6" + int(v[1]) + "^7  Z ^6" + int(v[2]));
 }
 
-// "axis,amount" - amount 0 resets that axis
 cp_velEdit(str)
 {
     parts = strTok(str, ",");
@@ -1267,7 +1143,6 @@ cp_velResetAll()
     self cp_velPrint();
 }
 
-// copies how you're moving right now
 cp_velTrack()
 {
     self.pers["cp_vel"] = self getVelocity();
@@ -1287,8 +1162,6 @@ cp_velPlay()
     self setVelocity(self cp_vel());
 }
 
-// "+velocity" in buttons_default.cfg: Obsidian.xex puts a new number in cp_velgo each time the bound button is
-// pressed, and that plays the saved velocity once (same as Play Velocity).
 cp_velCfgWatch()
 {
     self endon("disconnect");
@@ -1305,13 +1178,12 @@ cp_velCfgWatch()
     }
 }
 
-// button chosen with the "Velocity Bind" option
 cp_velBindIs(btn)
 {
     switch (self.cp_mode["velbind"])
     {
         case 1: return btn == "up";
-        case 2: return btn == "down" && !self adsButtonPressed(); // Aim + Dpad Down opens the menu
+        case 2: return btn == "down" && !self adsButtonPressed();
         case 3: return btn == "left";
         case 4: return btn == "right";
         case 5: return btn == "lb";
@@ -1320,9 +1192,6 @@ cp_velBindIs(btn)
     return false;
 }
 
-// =====================================================================
-//  WEAPONS
-// =====================================================================
 cp_giveGun(w)
 {
     self giveWeapon(w, -1, isSubStr(w, "akimbo"));
@@ -1352,9 +1221,6 @@ cp_dropCanswap()
     self cp_dropGun(list[randomInt(list.size)]);
 }
 
-// =====================================================================
-//  BOTS
-// =====================================================================
 cp_spawnBot(side)
 {
     team = self.pers["team"];
@@ -1363,9 +1229,8 @@ cp_spawnBot(side)
         if (team == "allies") team = "axis";
         else                  team = "allies";
     }
-    // MW3's own addTestClient() is an empty stub: Obsidian.xex replaces it, and its version returns the new
-    // bot's entity number (or nothing when there's no free slot)
-    names = maps\mp\gametypes\botnames::names();   // edit the list in botnames.gsc
+
+    names = maps\mp\gametypes\botnames::names();
     setDvar("cp_botname", names[randomInt(names.size)]);
     num = addTestClient();
     if (!isDefined(num))
@@ -1385,15 +1250,13 @@ cp_spawnBot(side)
     self iPrintln("Bot spawned");
 }
 
-// New random name (from botnames.gsc) for every bot. Obsidian.xex does the renaming: it's asked through the
-// dvar cp_botrename ("<entity number> <name>") + addTestClient().
 cp_renameBots()
 {
     names = maps\mp\gametypes\botnames::names();
     bots = cp_bots();
     for (i = 0; i < bots.size; i++)
     {
-        bots[i].pers["cp_name"] = names[randomInt(names.size)];   // put back every round (cp_autoBotName)
+        bots[i].pers["cp_name"] = names[randomInt(names.size)];
         setDvar("cp_botrename", bots[i] getEntityNumber() + " " + bots[i].pers["cp_name"]);
         addTestClient();
     }
@@ -1411,21 +1274,18 @@ cp_spawnBots(count)
 
 cp_botJoin(team)
 {
-    // your initBot(), on the team picked in the menu
     self endon("disconnect");
     self notify("menuresponse", game["menu_team"], team);
     wait 0.5;
     self notify("menuresponse", "changeclass", "class" + randomInt(3));
 }
 
-// Bots get a random level and prestige so the scoreboard looks like a real lobby. Picked once per bot and
-// put back on every spawn.
 cp_botRank()
 {
     if (!isDefined(self.pers["cp_rank"]))
     {
-        self.pers["cp_rank"]     = randomInt(80);   // level 1 - 80
-        self.pers["cp_prestige"] = randomInt(21);   // prestige 0 - 20
+        self.pers["cp_rank"]     = randomInt(80);
+        self.pers["cp_prestige"] = randomInt(21);
     }
     self setRank(self.pers["cp_rank"], self.pers["cp_prestige"]);
 }
@@ -1452,16 +1312,13 @@ cp_botsTo(where)
     if (where == "me") pos = self.origin;
     else               pos = self cp_crosshairPos();
 
-    level.cp_botSpot = pos;   // bots respawn here too
+    level.cp_botSpot = pos;
     bots = cp_bots();
     for (i = 0; i < bots.size; i++)
         bots[i] setOrigin(pos);
     self iPrintln("Bots moved (they respawn there too)");
 }
 
-// =====================================================================
-//  PLAYERS MENU - everyone in the match; pick one for Kick / Kill
-// =====================================================================
 cp_buildPlayers()
 {
     keep = 0;
@@ -1480,7 +1337,6 @@ cp_buildPlayers()
         self cp_addOpt("players", label, ::cp_playerMenu, p, undefined);
     }
 
-    // back where you were in the list (if it got shorter, the last player)
     n = self.cp_menu["players"].opts.size;
     if (keep >= n) keep = n - 1;
     if (keep < 0)  keep = 0;
@@ -1523,7 +1379,7 @@ cp_kickPlayer()
         self iPrintln(name + " ^6kicked");
     }
     self.cp_target = undefined;
-    wait 0.1;   // the player is gone from level.players a moment later
+    wait 0.1;
     if (self.cp_open)
         self cp_openMenu("players");
 }
@@ -1550,11 +1406,6 @@ cp_kickBots()
     level.cp_botSpot = undefined;
 }
 
-// =====================================================================
-//  HOST OPTIONS
-// =====================================================================
-
-// Broken barriers: moves every kill trigger (sky / death barriers) out of the map.
 cp_barriers()
 {
     if (self cp_on("barriers"))
@@ -1576,7 +1427,6 @@ cp_barriers()
     }
 }
 
-// No time / score limit for the current game mode
 cp_noTime()
 {
     gt = getDvar("g_gametype");
@@ -1597,8 +1447,6 @@ cp_noTime()
     }
 }
 
-// Map changer: picks the map for the lobby (ui_mapname) and ends the match, so the private match goes back to the
-// lobby with that map selected - the host presses Start to play it. (The console builds have no "map" command.)
 cp_changeMap(id)
 {
     setDvar("ui_mapname", id);
@@ -1607,9 +1455,6 @@ cp_changeMap(id)
     exitLevel(false);
 }
 
-// No fall damage: the game's own fall-damage heights are raised so high that no fall reaches them (128 / 300 are
-// the game's normal values). The setting stays for later matches until it's turned off or the console restarts,
-// so the option shows ON again when a new match starts with it still in effect.
 cp_noFall()
 {
     if (self cp_on("nofall"))
@@ -1630,8 +1475,6 @@ cp_timescale(v)
     self iPrintln("Timescale: " + v);
 }
 
-// Add time to the clock: raises scr_<gametype>_timelimit by the picked minutes. The gametype's own
-// once-a-second dvar check picks the new limit up and moves the HUD clock forward.
 cp_addTime(mins)
 {
     gt  = getDvar("g_gametype");
@@ -1648,12 +1491,10 @@ cp_addTime(mins)
         setDvar("ui_timelimit", cur + mins);
     }
     if (isDefined(level.cp_oldTime))
-        level.cp_oldTime = cur + mins;   // so No Time / Score Limit puts back the new limit, not the old one
+        level.cp_oldTime = cur + mins;
     self iPrintln("Added " + mins + " min to the clock (time limit: " + (cur + mins) + " min)");
 }
 
-// Remove time from the clock: lowers scr_<gametype>_timelimit by the picked minutes. It never goes below the time
-// already played + 30 seconds (or 1 minute), so the match doesn't end the moment it's picked.
 cp_removeTime(mins)
 {
     gt  = getDvar("g_gametype");
@@ -1685,20 +1526,16 @@ cp_removeTime(mins)
         setDvar("ui_timelimit", newLimit);
     }
     if (isDefined(level.cp_oldTime))
-        level.cp_oldTime = newLimit;   // so No Time / Score Limit puts back the new limit, not the old one
+        level.cp_oldTime = newLimit;
     self iPrintln("Removed " + (cur - newLimit) + " min from the clock (time limit: " + newLimit + " min)");
 }
 
-// =====================================================================
-//  STATS (written to your profile with setPlayerData)
-// =====================================================================
 cp_level80()
 {
     self setPlayerData("experience", 1746200);
     self iPrintlnBold("^6Level 80 ^7set - finish the match to save it");
 }
 
-// "p<prestige>;l1;u1;" queued by the pregame menu (R3+L3) in the dvar cp_stats; applied once, then cleared
 cp_applyQueuedStats()
 {
     q = getDvar("cp_stats");
@@ -1718,8 +1555,6 @@ cp_applyQueuedStats()
     }
 }
 
-// Unlock all: completes every challenge (the game's own dev "complete all challenges" loop), which unlocks the
-// attachments, camos, titles and emblems that come from them.
 cp_unlockAll()
 {
     self endon("disconnect");

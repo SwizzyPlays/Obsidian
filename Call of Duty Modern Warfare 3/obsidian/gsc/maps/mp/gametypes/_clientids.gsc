@@ -1,4 +1,3 @@
-// Obsidian entry point - overrides the stock _clientids.gsc (stock logic kept below)
 init()
 {
     level thread maps\mp\gametypes\obsidian::cp_init();
