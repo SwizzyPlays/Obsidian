@@ -43,7 +43,7 @@ the plugin never touches a build it doesn't know.
 | Call of Duty: Ghosts | TU17 | Working |
 | Call of Duty: Advanced Warfare | TU17 | Working |
 | Call of Duty: Black Ops II | TU18 | Early stage (loads already-compiled scripts only) |
-| Borderlands 2 | TU14 | Working (in-game trainer) |
+| Borderlands 2 | TU14 | Working |
 
 ## Features by game
 
