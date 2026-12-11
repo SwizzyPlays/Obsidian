@@ -58,7 +58,6 @@ the plugin never touches a build it doesn't know.
 | Custom loading screen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – |
 | Custom mod menu background | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Custom weapon camos | – | 1 at a time | ✓ | ✓ | ✓ | ✓ | – |
-| Instant class change | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 Borderlands 2 has its own in-game trainer with cfg support (`resources\bl2\buttons_default.cfg`).
 Black Ops II is at the first stage only: the plugin accepts already-compiled scripts placed under
